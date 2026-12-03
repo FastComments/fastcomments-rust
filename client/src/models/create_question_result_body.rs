@@ -15,8 +15,12 @@ use serde::{Deserialize, Serialize};
 pub struct CreateQuestionResultBody {
     #[serde(rename = "urlId")]
     pub url_id: String,
-    #[serde(rename = "value")]
-    pub value: f64,
+    /// Required unless values is given. For multi-choice questions this is derived from values.
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<f64>,
+    /// Selected option indexes for multi-choice questions.
+    #[serde(rename = "values", skip_serializing_if = "Option::is_none")]
+    pub values: Option<Vec<f64>>,
     #[serde(rename = "questionId")]
     pub question_id: String,
     #[serde(rename = "anonUserId", skip_serializing_if = "Option::is_none")]
@@ -30,10 +34,11 @@ pub struct CreateQuestionResultBody {
 }
 
 impl CreateQuestionResultBody {
-    pub fn new(url_id: String, value: f64, question_id: String) -> CreateQuestionResultBody {
+    pub fn new(url_id: String, question_id: String) -> CreateQuestionResultBody {
         CreateQuestionResultBody {
             url_id,
-            value,
+            value: None,
+            values: None,
             question_id,
             anon_user_id: None,
             user_id: None,

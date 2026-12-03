@@ -13,13 +13,55 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetCommentsForUserResponse {
+    #[serde(rename = "status")]
+    pub status: String,
+    #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+    #[serde(rename = "reason", skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
+    #[serde(rename = "comments")]
+    pub comments: Vec<models::PublicCommentWithPage>,
+    #[serde(rename = "user", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub user: Option<Option<Box<models::UserSessionInfo>>>,
+    #[serde(rename = "includesPastPages", skip_serializing_if = "Option::is_none")]
+    pub includes_past_pages: Option<bool>,
+    #[serde(rename = "isDemo", skip_serializing_if = "Option::is_none")]
+    pub is_demo: Option<bool>,
+    #[serde(rename = "customConfig", skip_serializing_if = "Option::is_none")]
+    pub custom_config: Option<Box<models::CustomConfigParameters>>,
+    #[serde(rename = "commentCount", skip_serializing_if = "Option::is_none")]
+    pub comment_count: Option<i32>,
+    #[serde(rename = "isWhiteLabeled", skip_serializing_if = "Option::is_none")]
+    pub is_white_labeled: Option<bool>,
+    #[serde(rename = "isSiteAdmin", skip_serializing_if = "Option::is_none")]
+    pub is_site_admin: Option<bool>,
+    #[serde(rename = "isProd", skip_serializing_if = "Option::is_none")]
+    pub is_prod: Option<bool>,
+    #[serde(rename = "isCrawler", skip_serializing_if = "Option::is_none")]
+    pub is_crawler: Option<bool>,
+    #[serde(rename = "hasMore", skip_serializing_if = "Option::is_none")]
+    pub has_more: Option<bool>,
     #[serde(rename = "moderatingTenantIds", skip_serializing_if = "Option::is_none")]
     pub moderating_tenant_ids: Option<Vec<String>>,
 }
 
 impl GetCommentsForUserResponse {
-    pub fn new() -> GetCommentsForUserResponse {
+    pub fn new(status: String, comments: Vec<models::PublicCommentWithPage>) -> GetCommentsForUserResponse {
         GetCommentsForUserResponse {
+            status,
+            code: None,
+            reason: None,
+            comments,
+            user: None,
+            includes_past_pages: None,
+            is_demo: None,
+            custom_config: None,
+            comment_count: None,
+            is_white_labeled: None,
+            is_site_admin: None,
+            is_prod: None,
+            is_crawler: None,
+            has_more: None,
             moderating_tenant_ids: None,
         }
     }

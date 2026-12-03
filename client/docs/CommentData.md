@@ -27,7 +27,8 @@ Name | Type | Description | Notes
 **from_offline_restore** | Option<**bool**> |  | [optional]
 **autoplay_delay_ms** | Option<**i64**> |  | [optional]
 **feedback_ids** | Option<**Vec<String>**> |  | [optional]
-**question_values** | Option<[**std::collections::HashMap<String, models::GifSearchResponseImagesInnerInner>**](GifSearchResponseImagesInnerInner.md)> | Construct a type with a set of properties K of type T | [optional]
+**question_values** | Option<[**std::collections::HashMap<String, models::RecordStringStringOrNumberOrNumberArrayValue>**](RecordStringStringOrNumberOrNumberArrayValue.md)> | Construct a type with a set of properties K of type T | [optional]
+**poll** | Option<[**models::CommentPollInput**](CommentPollInput.md)> |  | [optional]
 **tos** | Option<**bool**> |  | [optional]
 **bot_id** | Option<**String**> |  | [optional]
 

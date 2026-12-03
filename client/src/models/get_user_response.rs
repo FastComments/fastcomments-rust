@@ -16,11 +16,11 @@ pub struct GetUserResponse {
     #[serde(rename = "status")]
     pub status: models::ApiStatus,
     #[serde(rename = "user")]
-    pub user: Box<models::User>,
+    pub user: Box<models::ApiUser>,
 }
 
 impl GetUserResponse {
-    pub fn new(status: models::ApiStatus, user: models::User) -> GetUserResponse {
+    pub fn new(status: models::ApiStatus, user: models::ApiUser) -> GetUserResponse {
         GetUserResponse {
             status,
             user: Box::new(user),

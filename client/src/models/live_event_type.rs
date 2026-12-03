@@ -60,6 +60,8 @@ pub enum LiveEventType {
     PageReact,
     #[serde(rename = "question-result")]
     QuestionResult,
+    #[serde(rename = "poll-update")]
+    PollUpdate,
 
 }
 
@@ -89,6 +91,7 @@ impl std::fmt::Display for LiveEventType {
             Self::DeletedTicket => write!(f, "deleted-ticket"),
             Self::PageReact => write!(f, "page-react"),
             Self::QuestionResult => write!(f, "question-result"),
+            Self::PollUpdate => write!(f, "poll-update"),
         }
     }
 }

@@ -27,8 +27,6 @@ pub struct UpdateTenantBody {
     pub billing_info_valid: Option<bool>,
     #[serde(rename = "billingHandledExternally", skip_serializing_if = "Option::is_none")]
     pub billing_handled_externally: Option<bool>,
-    #[serde(rename = "createdBy", skip_serializing_if = "Option::is_none")]
-    pub created_by: Option<String>,
     #[serde(rename = "isSetup", skip_serializing_if = "Option::is_none")]
     pub is_setup: Option<bool>,
     #[serde(rename = "domainConfiguration", skip_serializing_if = "Option::is_none")]
@@ -74,7 +72,6 @@ impl UpdateTenantBody {
             payment_frequency: None,
             billing_info_valid: None,
             billing_handled_externally: None,
-            created_by: None,
             is_setup: None,
             domain_configuration: None,
             billing_info: None,

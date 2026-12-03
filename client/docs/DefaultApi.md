@@ -15,9 +15,11 @@ Method | HTTP request | Description
 [**bulk_aggregate_question_results**](DefaultApi.md#bulk_aggregate_question_results) | **POST** /api/v1/question-results-aggregation/bulk | 
 [**change_ticket_state**](DefaultApi.md#change_ticket_state) | **PATCH** /api/v1/tickets/{id}/state | 
 [**combine_comments_with_question_results**](DefaultApi.md#combine_comments_with_question_results) | **GET** /api/v1/question-results-aggregation/combine/comments | 
+[**create_agent_tenant**](DefaultApi.md#create_agent_tenant) | **POST** /api/v1/agent-tenants | 
 [**create_email_template**](DefaultApi.md#create_email_template) | **POST** /api/v1/email-templates | 
 [**create_feed_post**](DefaultApi.md#create_feed_post) | **POST** /api/v1/feed-posts | 
 [**create_moderator**](DefaultApi.md#create_moderator) | **POST** /api/v1/moderators | 
+[**create_poll_vote**](DefaultApi.md#create_poll_vote) | **POST** /api/v1/poll-votes | 
 [**create_question_config**](DefaultApi.md#create_question_config) | **POST** /api/v1/question-configs | 
 [**create_question_result**](DefaultApi.md#create_question_result) | **POST** /api/v1/question-results | 
 [**create_subscription**](DefaultApi.md#create_subscription) | **POST** /api/v1/subscriptions | 
@@ -27,6 +29,7 @@ Method | HTTP request | Description
 [**create_ticket**](DefaultApi.md#create_ticket) | **POST** /api/v1/tickets | 
 [**create_user_badge**](DefaultApi.md#create_user_badge) | **POST** /api/v1/user-badges | 
 [**create_vote**](DefaultApi.md#create_vote) | **POST** /api/v1/votes | 
+[**create_webhook**](DefaultApi.md#create_webhook) | **POST** /api/v1/webhooks | 
 [**delete_comment**](DefaultApi.md#delete_comment) | **DELETE** /api/v1/comments/{id} | 
 [**delete_domain_config**](DefaultApi.md#delete_domain_config) | **DELETE** /api/v1/domain-configs/{domain} | 
 [**delete_email_template**](DefaultApi.md#delete_email_template) | **DELETE** /api/v1/email-templates/{id} | 
@@ -36,6 +39,8 @@ Method | HTTP request | Description
 [**delete_notification_count**](DefaultApi.md#delete_notification_count) | **DELETE** /api/v1/notification-count/{id} | 
 [**delete_page**](DefaultApi.md#delete_page) | **DELETE** /api/v1/pages/{id} | 
 [**delete_pending_webhook_event**](DefaultApi.md#delete_pending_webhook_event) | **DELETE** /api/v1/pending-webhook-events/{id} | 
+[**delete_poll**](DefaultApi.md#delete_poll) | **DELETE** /api/v1/polls/{commentId} | 
+[**delete_poll_vote**](DefaultApi.md#delete_poll_vote) | **DELETE** /api/v1/poll-votes/{id} | 
 [**delete_question_config**](DefaultApi.md#delete_question_config) | **DELETE** /api/v1/question-configs/{id} | 
 [**delete_question_result**](DefaultApi.md#delete_question_result) | **DELETE** /api/v1/question-results/{id} | 
 [**delete_sso_user**](DefaultApi.md#delete_sso_user) | **DELETE** /api/v1/sso-users/{id} | 
@@ -45,8 +50,11 @@ Method | HTTP request | Description
 [**delete_tenant_user**](DefaultApi.md#delete_tenant_user) | **DELETE** /api/v1/tenant-users/{id} | 
 [**delete_user_badge**](DefaultApi.md#delete_user_badge) | **DELETE** /api/v1/user-badges/{id} | 
 [**delete_vote**](DefaultApi.md#delete_vote) | **DELETE** /api/v1/votes/{id} | 
+[**delete_webhook**](DefaultApi.md#delete_webhook) | **DELETE** /api/v1/webhooks/{id} | 
 [**flag_comment**](DefaultApi.md#flag_comment) | **POST** /api/v1/comments/{id}/flag | 
 [**get_audit_logs**](DefaultApi.md#get_audit_logs) | **GET** /api/v1/audit-logs | 
+[**get_batch_job**](DefaultApi.md#get_batch_job) | **GET** /api/v1/batch-jobs/{id} | 
+[**get_batch_jobs**](DefaultApi.md#get_batch_jobs) | **GET** /api/v1/batch-jobs | 
 [**get_cached_notification_count**](DefaultApi.md#get_cached_notification_count) | **GET** /api/v1/notification-count/{id} | 
 [**get_comment**](DefaultApi.md#get_comment) | **GET** /api/v1/comments/{id} | 
 [**get_comments**](DefaultApi.md#get_comments) | **GET** /api/v1/comments | 
@@ -58,14 +66,20 @@ Method | HTTP request | Description
 [**get_email_templates**](DefaultApi.md#get_email_templates) | **GET** /api/v1/email-templates | 
 [**get_feed_posts**](DefaultApi.md#get_feed_posts) | **GET** /api/v1/feed-posts | 
 [**get_hash_tags**](DefaultApi.md#get_hash_tags) | **GET** /api/v1/hash-tags | 
+[**get_me**](DefaultApi.md#get_me) | **GET** /api/v1/me | 
 [**get_moderator**](DefaultApi.md#get_moderator) | **GET** /api/v1/moderators/{id} | 
 [**get_moderators**](DefaultApi.md#get_moderators) | **GET** /api/v1/moderators | 
 [**get_notification_count**](DefaultApi.md#get_notification_count) | **GET** /api/v1/notifications/count | 
 [**get_notifications**](DefaultApi.md#get_notifications) | **GET** /api/v1/notifications | 
 [**get_page_by_urlid**](DefaultApi.md#get_page_by_urlid) | **GET** /api/v1/pages/by-url-id | 
+[**get_page_likes**](DefaultApi.md#get_page_likes) | **GET** /api/v1/pages/likes | 
+[**get_page_reacts**](DefaultApi.md#get_page_reacts) | **GET** /api/v1/pages/reacts | 
 [**get_pages**](DefaultApi.md#get_pages) | **GET** /api/v1/pages | 
 [**get_pending_webhook_event_count**](DefaultApi.md#get_pending_webhook_event_count) | **GET** /api/v1/pending-webhook-events/count | 
 [**get_pending_webhook_events**](DefaultApi.md#get_pending_webhook_events) | **GET** /api/v1/pending-webhook-events | 
+[**get_poll**](DefaultApi.md#get_poll) | **GET** /api/v1/polls/{commentId} | 
+[**get_poll_vote**](DefaultApi.md#get_poll_vote) | **GET** /api/v1/poll-votes/{id} | 
+[**get_poll_votes**](DefaultApi.md#get_poll_votes) | **GET** /api/v1/poll-votes | 
 [**get_question_config**](DefaultApi.md#get_question_config) | **GET** /api/v1/question-configs/{id} | 
 [**get_question_configs**](DefaultApi.md#get_question_configs) | **GET** /api/v1/question-configs | 
 [**get_question_result**](DefaultApi.md#get_question_result) | **GET** /api/v1/question-results/{id} | 
@@ -91,11 +105,16 @@ Method | HTTP request | Description
 [**get_user_badges**](DefaultApi.md#get_user_badges) | **GET** /api/v1/user-badges | 
 [**get_votes**](DefaultApi.md#get_votes) | **GET** /api/v1/votes | 
 [**get_votes_for_user**](DefaultApi.md#get_votes_for_user) | **GET** /api/v1/votes/for-user | 
+[**get_webhook_sample_payloads**](DefaultApi.md#get_webhook_sample_payloads) | **GET** /api/v1/webhooks/sample-payloads | 
+[**get_webhooks**](DefaultApi.md#get_webhooks) | **GET** /api/v1/webhooks | 
+[**migrate_pages**](DefaultApi.md#migrate_pages) | **POST** /api/v1/pages/migrations | 
 [**patch_domain_config**](DefaultApi.md#patch_domain_config) | **PATCH** /api/v1/domain-configs/{domainToUpdate} | 
 [**patch_hash_tag**](DefaultApi.md#patch_hash_tag) | **PATCH** /api/v1/hash-tags/{tag} | 
 [**patch_page**](DefaultApi.md#patch_page) | **PATCH** /api/v1/pages/{id} | 
+[**patch_poll**](DefaultApi.md#patch_poll) | **PATCH** /api/v1/polls/{commentId} | 
 [**patch_sso_user**](DefaultApi.md#patch_sso_user) | **PATCH** /api/v1/sso-users/{id} | 
 [**put_domain_config**](DefaultApi.md#put_domain_config) | **PUT** /api/v1/domain-configs/{domainToUpdate} | 
+[**put_poll**](DefaultApi.md#put_poll) | **PUT** /api/v1/polls/{commentId} | 
 [**put_sso_user**](DefaultApi.md#put_sso_user) | **PUT** /api/v1/sso-users/{id} | 
 [**render_email_template**](DefaultApi.md#render_email_template) | **POST** /api/v1/email-templates/render | 
 [**replace_tenant_package**](DefaultApi.md#replace_tenant_package) | **PUT** /api/v1/tenant-packages/{id} | 
@@ -106,6 +125,7 @@ Method | HTTP request | Description
 [**send_login_link**](DefaultApi.md#send_login_link) | **POST** /api/v1/tenant-users/{id}/send-login-link | 
 [**un_block_user_from_comment**](DefaultApi.md#un_block_user_from_comment) | **POST** /api/v1/comments/{id}/un-block | 
 [**un_flag_comment**](DefaultApi.md#un_flag_comment) | **POST** /api/v1/comments/{id}/un-flag | 
+[**undo_page_migrations**](DefaultApi.md#undo_page_migrations) | **POST** /api/v1/pages/migrations/{undoId}/undo | 
 [**update_comment**](DefaultApi.md#update_comment) | **PATCH** /api/v1/comments/{id} | 
 [**update_email_template**](DefaultApi.md#update_email_template) | **PATCH** /api/v1/email-templates/{id} | 
 [**update_feed_post**](DefaultApi.md#update_feed_post) | **PATCH** /api/v1/feed-posts/{id} | 
@@ -462,6 +482,36 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## create_agent_tenant
+
+> models::CreateAgentTenantResponse create_agent_tenant(create_agent_tenant_body)
+
+
+Creates a new trial account for an AI agent without a human signup. No API key is needed to call this.  The response contains the tenant id, an API key that works immediately against the REST API and the MCP server, and a claim URL. Give the claim URL to the human you are working for: opening it while logged in to FastComments attaches the account to them. Unclaimed accounts, and their keys, are deleted 72 hours after creation. Until claimed, the account has the standard trial limits.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_agent_tenant_body** | [**CreateAgentTenantBody**](CreateAgentTenantBody.md) |  | [required] |
+
+### Return type
+
+[**models::CreateAgentTenantResponse**](CreateAgentTenantResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## create_email_template
 
 > models::CreateEmailTemplateResponse create_email_template(tenant_id, create_email_template_body)
@@ -540,6 +590,37 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::CreateModeratorResponse**](CreateModeratorResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## create_poll_vote
+
+> models::CreatePollVoteResponse create_poll_vote(tenant_id, create_poll_vote_body)
+
+
+Record a vote on a poll, or move an existing one to a different option. A voter has at most one vote per poll, so calling this again for the same voter moves their vote rather than adding one.  This obeys the site's poll settings: if voting is set to logged-in users only, a vote with just an anonUserId is rejected, and anonymous votes are rate limited per IP per poll.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**create_poll_vote_body** | [**CreatePollVoteBody**](CreatePollVoteBody.md) |  | [required] |
+
+### Return type
+
+[**models::CreatePollVoteResponse**](CreatePollVoteResponse.md)
 
 ### Authorization
 
@@ -818,6 +899,37 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## create_webhook
+
+> models::CreateWebhookResponse create_webhook(tenant_id, create_webhook_params)
+
+
+Subscribes a URL to a comment event (REST hook subscribe). Subscribing the same URL to the same event and domain again returns the existing subscription. Deliveries are HMAC signed, see the webhooks guide; the legacy `token` header is never sent to API subscriptions.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**create_webhook_params** | [**CreateWebhookParams**](CreateWebhookParams.md) |  | [required] |
+
+### Return type
+
+[**models::CreateWebhookResponse**](CreateWebhookResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## delete_comment
 
 > models::DeleteCommentResult delete_comment(tenant_id, id, context_user_id, is_live)
@@ -1071,6 +1183,68 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::ApiEmptyResponse**](APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## delete_poll
+
+> models::ApiEmptyResponse delete_poll(tenant_id, comment_id)
+
+
+Remove a poll from its comment, along with every vote cast on it. The comment itself is left alone.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**comment_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::ApiEmptyResponse**](APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## delete_poll_vote
+
+> models::DeletePollVoteResponse delete_poll_vote(tenant_id, id)
+
+
+Retract a vote. The option it was cast on gives its tally back.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**id** | **String** |  | [required] |
+
+### Return type
+
+[**models::DeletePollVoteResponse**](DeletePollVoteResponse.md)
 
 ### Authorization
 
@@ -1352,6 +1526,37 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## delete_webhook
+
+> models::ApiEmptyResponse delete_webhook(tenant_id, id)
+
+
+Unsubscribes (REST hook unsubscribe). Only subscriptions created through this API can be deleted here; dashboard-managed webhooks are edited in the dashboard.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**id** | **String** |  | [required] |
+
+### Return type
+
+[**models::ApiEmptyResponse**](APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## flag_comment
 
 > models::FlagCommentResponse flag_comment(tenant_id, id, user_id, anon_user_id)
@@ -1385,7 +1590,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_audit_logs
 
-> models::GetAuditLogsResponse get_audit_logs(tenant_id, limit, skip, order, after, before)
+> models::GetAuditLogsResponse get_audit_logs(tenant_id, limit, skip, order, after, before, username, ip, crud_type, resource_name, target_id, target, include_managed_tenants)
 
 
 ### Parameters
@@ -1393,16 +1598,87 @@ Name | Type | Description  | Required | Notes
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**tenant_id** | **String** |  | [required] |
-**limit** | Option<**f64**> |  |  |
-**skip** | Option<**f64**> |  |  |
-**order** | Option<[**SortDir**](SortDir.md)> |  |  |
-**after** | Option<**f64**> |  |  |
-**before** | Option<**f64**> |  |  |
+**tenant_id** | **String** | The tenant to read audit logs for. | [required] |
+**limit** | Option<**i32**> | How many logs to return. Max 10000, defaults to 1000. |  |
+**skip** | Option<**i32**> | How many logs to skip, for paging. |  |
+**order** | Option<[**SortDir**](SortDir.md)> | Sort direction on the event time. Defaults to DESC (newest first). |  |
+**after** | Option<**i64**> |  |  |
+**before** | Option<**i64**> |  |  |
+**username** | Option<**String**> | Only return events performed by this username. |  |
+**ip** | Option<**String**> | Only return events from this IP address. |  |
+**crud_type** | Option<**String**> | Only return events of this type: c, r, u, d, or login. |  |
+**resource_name** | Option<**String**> | Only return events for this resource, e.g. User or Moderator. |  |
+**target_id** | Option<**String**> | Only return events whose affected object has this id. |  |
+**target** | Option<**String**> | Case-insensitive substring match on the affected object's label, e.g. a username or email. |  |
+**include_managed_tenants** | Option<**bool**> | Also return events from tenants this tenant manages. |  |
 
 ### Return type
 
 [**models::GetAuditLogsResponse**](GetAuditLogsResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_batch_job
+
+> models::GetBatchJobApiResponse get_batch_job(tenant_id, id)
+
+
+Status, progress and, once done, the result of one batch job.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**id** | **String** |  | [required] |
+
+### Return type
+
+[**models::GetBatchJobApiResponse**](GetBatchJobAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_batch_jobs
+
+> models::GetBatchJobsApiResponse get_batch_jobs(tenant_id, r#type, status, skip)
+
+
+The tenant's batch jobs (imports, exports, page migrations...), newest first.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**r#type** | Option<**String**> | Only jobs of this type, for example migrate-pages. |  |
+**status** | Option<**String**> | Only jobs in this status: requested, running, success or failed. |  |
+**skip** | Option<**i32**> | How many jobs to skip, for paging. |  |
+
+### Return type
+
+[**models::GetBatchJobsApiResponse**](GetBatchJobsAPIResponse.md)
 
 ### Authorization
 
@@ -1753,6 +2029,36 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## get_me
+
+> models::GetMeResponse get_me(tenant_id)
+
+
+Identifies the credential in use: the tenant it belongs to and, for OAuth tokens, the user who authorized it. Integrations use this to test a connection and label it.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::GetMeResponse**](GetMeResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## get_moderator
 
 > models::GetModeratorResponse get_moderator(tenant_id, id)
@@ -1907,6 +2213,70 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## get_page_likes
+
+> models::GetPageLikesApiResponse get_page_likes(tenant_id, url_id, include_user_info)
+
+
+Like count for a page, optionally with the users who liked it.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**url_id** | **String** |  | [required] |
+**include_user_info** | Option<[**PageReactIncludeUserInfo**](PageReactIncludeUserInfo.md)> | \"public\" omits users with private profiles, \"include-private\" includes them. |  |
+
+### Return type
+
+[**models::GetPageLikesApiResponse**](GetPageLikesAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_page_reacts
+
+> models::GetPageReactsApiResponse get_page_reacts(tenant_id, url_id, include_user_info)
+
+
+Custom react counts for a page, optionally with the users who reacted.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**url_id** | **String** |  | [required] |
+**include_user_info** | Option<[**PageReactIncludeUserInfo**](PageReactIncludeUserInfo.md)> | \"public\" omits users with private profiles, \"include-private\" includes them. |  |
+
+### Return type
+
+[**models::GetPageReactsApiResponse**](GetPageReactsAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## get_pages
 
 > models::GetPagesApiResponse get_pages(tenant_id)
@@ -1991,6 +2361,98 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::GetPendingWebhookEventsResponse**](GetPendingWebhookEventsResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_poll
+
+> models::GetPollResponse get_poll(tenant_id, comment_id)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**comment_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::GetPollResponse**](GetPollResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_poll_vote
+
+> models::GetPollVoteResponse get_poll_vote(tenant_id, id)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**id** | **String** |  | [required] |
+
+### Return type
+
+[**models::GetPollVoteResponse**](GetPollVoteResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_poll_votes
+
+> models::GetPollVotesResponse get_poll_votes(tenant_id, comment_id, voter_id, option_id, skip)
+
+
+The individual votes behind one poll's tallies, oldest first.  A poll belongs to a comment, so votes are always read one poll at a time - commentId is required. That keeps every query on the indexes the collection already has.  Obeys the poll's privacy: an anonymous poll's votes cannot be read (poll-anonymous), here or by id.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**comment_id** | **String** |  | [required] |
+**voter_id** | Option<**String**> |  |  |
+**option_id** | Option<**String**> |  |  |
+**skip** | Option<**i32**> |  |  |
+
+### Return type
+
+[**models::GetPollVotesResponse**](GetPollVotesResponse.md)
 
 ### Authorization
 
@@ -2751,6 +3213,103 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## get_webhook_sample_payloads
+
+> models::GetWebhookSamplePayloadsResponse get_webhook_sample_payloads(tenant_id, event, limit)
+
+
+Recent comments in exactly the shape webhook deliveries use, for building integrations (for example Zapier sample data). Every event delivers the same comment object, so `event` only has to be valid.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**event** | Option<[**WebhookEventName**](WebhookEventName.md)> |  |  |
+**limit** | Option<**f64**> |  |  |
+
+### Return type
+
+[**models::GetWebhookSamplePayloadsResponse**](GetWebhookSamplePayloadsResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_webhooks
+
+> models::GetWebhooksResponse get_webhooks(tenant_id, event, domain, source, skip)
+
+
+Lists the webhooks configured for the tenant, both dashboard-managed rows and API subscriptions.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**event** | Option<[**WebhookEventName**](WebhookEventName.md)> |  |  |
+**domain** | Option<**String**> |  |  |
+**source** | Option<[**WebhookSource**](WebhookSource.md)> |  |  |
+**skip** | Option<**f64**> |  |  |
+
+### Return type
+
+[**models::GetWebhooksResponse**](GetWebhooksResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## migrate_pages
+
+> models::QueuePageMigrationJobApiResponse migrate_pages(tenant_id, migrate_api_pages_data)
+
+
+Queues a batch job that moves comments, pages and related records from one urlId or domain to another. \"urlId\" migrations only match the exact urlId. \"domain\" migrations find/replace the value inside every urlId and url. Poll GET /api/v1/batch-jobs/{batchJobId}: once it is done it carries per-migration results and an undoId.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**migrate_api_pages_data** | [**MigrateApiPagesData**](MigrateApiPagesData.md) |  | [required] |
+
+### Return type
+
+[**models::QueuePageMigrationJobApiResponse**](QueuePageMigrationJobAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## patch_domain_config
 
 > models::PatchDomainConfigResponse patch_domain_config(tenant_id, domain_to_update, patch_domain_config_params)
@@ -2841,6 +3400,38 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## patch_poll
+
+> models::SavePollResponse patch_poll(tenant_id, comment_id, comment_poll_patch)
+
+
+Edit a poll in place, keeping its tallies: change the question, relabel an option, close or reopen it, or change who may see the voters. Options are addressed by id - to add, remove or reorder them, PUT the full list.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**comment_id** | **String** |  | [required] |
+**comment_poll_patch** | [**CommentPollPatch**](CommentPollPatch.md) |  | [required] |
+
+### Return type
+
+[**models::SavePollResponse**](SavePollResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## patch_sso_user
 
 > models::PatchSsoUserApiResponse patch_sso_user(tenant_id, id, update_apisso_user_data, update_comments)
@@ -2889,6 +3480,39 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::PutDomainConfigResponse**](PutDomainConfigResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## put_poll
+
+> models::SavePollResponse put_poll(tenant_id, comment_id, comment_poll_put_input, replace_votes)
+
+
+Attach a poll to a comment, or set the full state of the poll it already has.  Options are matched by id: an option sent with the id of an existing option keeps its votes (and takes the new label and position), an option sent without an id is added, and existing options left out of the list are removed along with the votes cast on them.  Keeping no existing option ids on a poll that has votes deletes all of them, so that needs replaceVotes=true.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**comment_id** | **String** |  | [required] |
+**comment_poll_put_input** | [**CommentPollPutInput**](CommentPollPutInput.md) |  | [required] |
+**replace_votes** | Option<**bool**> |  |  |
+
+### Return type
+
+[**models::SavePollResponse**](SavePollResponse.md)
 
 ### Authorization
 
@@ -3200,6 +3824,37 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::FlagCommentResponse**](FlagCommentResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## undo_page_migrations
+
+> models::QueuePageMigrationJobApiResponse undo_page_migrations(tenant_id, undo_id)
+
+
+Queues a batch job that reverses every migration from one migrate-pages job, newest first. Available for 90 days. Records changed since the migration are left alone, so a later edit is never overwritten. Poll GET /api/v1/batch-jobs/{batchJobId} for the restored/skipped counts.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**undo_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::QueuePageMigrationJobApiResponse**](QueuePageMigrationJobAPIResponse.md)
 
 ### Authorization
 

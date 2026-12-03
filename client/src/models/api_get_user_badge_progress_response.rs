@@ -16,11 +16,11 @@ pub struct ApiGetUserBadgeProgressResponse {
     #[serde(rename = "status")]
     pub status: models::ApiStatus,
     #[serde(rename = "userBadgeProgress")]
-    pub user_badge_progress: Box<models::UserBadgeProgress>,
+    pub user_badge_progress: Box<models::ApiUserBadgeProgress>,
 }
 
 impl ApiGetUserBadgeProgressResponse {
-    pub fn new(status: models::ApiStatus, user_badge_progress: models::UserBadgeProgress) -> ApiGetUserBadgeProgressResponse {
+    pub fn new(status: models::ApiStatus, user_badge_progress: models::ApiUserBadgeProgress) -> ApiGetUserBadgeProgressResponse {
         ApiGetUserBadgeProgressResponse {
             status,
             user_badge_progress: Box::new(user_badge_progress),

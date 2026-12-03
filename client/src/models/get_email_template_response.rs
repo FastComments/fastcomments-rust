@@ -16,11 +16,11 @@ pub struct GetEmailTemplateResponse {
     #[serde(rename = "status")]
     pub status: models::ApiStatus,
     #[serde(rename = "emailTemplate")]
-    pub email_template: Box<models::CustomEmailTemplate>,
+    pub email_template: Box<models::ApiCustomEmailTemplate>,
 }
 
 impl GetEmailTemplateResponse {
-    pub fn new(status: models::ApiStatus, email_template: models::CustomEmailTemplate) -> GetEmailTemplateResponse {
+    pub fn new(status: models::ApiStatus, email_template: models::ApiCustomEmailTemplate) -> GetEmailTemplateResponse {
         GetEmailTemplateResponse {
             status,
             email_template: Box::new(email_template),

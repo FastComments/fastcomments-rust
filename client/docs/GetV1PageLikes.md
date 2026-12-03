@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**users** | Option<[**Vec<models::PageReactUser>**](PageReactUser.md)> | Most recent first. Present when includeUserInfo is passed. Capped at 100 reacts. | [optional]
 **url_id_ws** | **String** |  | 
 **did_like** | **bool** |  | 
 **comment_count** | **i32** |  | 

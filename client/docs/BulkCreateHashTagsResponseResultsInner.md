@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**models::ApiStatus**](APIStatus.md) |  | 
-**hash_tag** | Option<[**models::TenantHashTag**](TenantHashTag.md)> |  | [optional]
+**hash_tag** | Option<[**models::ApiHashTag**](APIHashTag.md)> |  | [optional]
 **reason** | Option<**String**> |  | [optional]
 **code** | Option<**String**> |  | [optional]
 **secondary_code** | Option<**String**> |  | [optional]

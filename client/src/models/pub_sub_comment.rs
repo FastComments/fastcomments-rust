@@ -71,6 +71,8 @@ pub struct PubSubComment {
     pub anon_user_id: Option<Option<String>>,
     #[serde(rename = "feedbackIds", skip_serializing_if = "Option::is_none")]
     pub feedback_ids: Option<Vec<String>>,
+    #[serde(rename = "poll", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub poll: Option<Option<Box<models::CommentPoll>>>,
     #[serde(rename = "flagCount", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub flag_count: Option<Option<i32>>,
     #[serde(rename = "domain", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -133,6 +135,7 @@ impl PubSubComment {
             is_spam: None,
             anon_user_id: None,
             feedback_ids: None,
+            poll: None,
             flag_count: None,
             domain: None,
             url,

@@ -29,6 +29,8 @@ pub enum NotificationType {
     Variant82 = 82,
     Variant9 = 9,
     Variant10 = 10,
+    Variant11 = 11,
+    Variant12 = 12,
 
 }
 
@@ -48,6 +50,8 @@ impl std::fmt::Display for NotificationType {
             Self::Variant82 => "82",
             Self::Variant9 => "9",
             Self::Variant10 => "10",
+            Self::Variant11 => "11",
+            Self::Variant12 => "12",
         })
     }
 }

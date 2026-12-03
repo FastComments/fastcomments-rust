@@ -65,6 +65,8 @@ pub struct PublicComment {
     pub anon_user_id: Option<Option<String>>,
     #[serde(rename = "feedbackIds", skip_serializing_if = "Option::is_none")]
     pub feedback_ids: Option<Vec<String>>,
+    #[serde(rename = "poll", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub poll: Option<Option<Box<models::CommentPoll>>>,
     #[serde(rename = "requiresVerification", skip_serializing_if = "Option::is_none")]
     pub requires_verification: Option<bool>,
     #[serde(rename = "editKey", skip_serializing_if = "Option::is_none")]
@@ -73,6 +75,9 @@ pub struct PublicComment {
     pub approved: Option<bool>,
     #[serde(rename = "isUnread", skip_serializing_if = "Option::is_none")]
     pub is_unread: Option<bool>,
+    /// Ids of the options the current viewer voted for on this comment's poll. Only set when polls are enabled and they have voted.
+    #[serde(rename = "myPollVotes", skip_serializing_if = "Option::is_none")]
+    pub my_poll_votes: Option<Vec<String>>,
     #[serde(rename = "myVoteId", skip_serializing_if = "Option::is_none")]
     pub my_vote_id: Option<String>,
     #[serde(rename = "isVotedDown", skip_serializing_if = "Option::is_none")]
@@ -125,10 +130,12 @@ impl PublicComment {
             is_spam: None,
             anon_user_id: None,
             feedback_ids: None,
+            poll: None,
             requires_verification: None,
             edit_key: None,
             approved: None,
             is_unread: None,
+            my_poll_votes: None,
             my_vote_id: None,
             is_voted_down: None,
             is_voted_up: None,

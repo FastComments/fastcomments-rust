@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **vote** | Option<[**models::PubSubVote**](PubSubVote.md)> |  | [optional]
 **comment** | Option<[**models::PubSubComment**](PubSubComment.md)> |  | [optional]
 **feed_post** | Option<[**models::FeedPost**](FeedPost.md)> |  | [optional]
+**comment_id** | Option<**String**> |  | [optional]
+**poll** | Option<[**models::CommentPollUpdate**](CommentPollUpdate.md)> |  | [optional]
 **extra_info** | Option<[**models::LiveEventExtraInfo**](LiveEventExtraInfo.md)> |  | [optional]
 **config** | Option<**serde_json::Value**> |  | [optional]
 **is_closed** | Option<**bool**> |  | [optional]

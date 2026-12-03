@@ -25,14 +25,30 @@ pub struct CustomConfigParameters {
     pub allow_anon_votes: Option<bool>,
     #[serde(rename = "allowedLanguages", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub allowed_languages: Option<Option<Vec<String>>>,
+    /// Simple SSO users on this page or domain can be admins and moderators: they keep those flags and pick them up from a matching email.
+    #[serde(rename = "allowSimpleSSOAdmins", skip_serializing_if = "Option::is_none")]
+    pub allow_simple_sso_admins: Option<bool>,
+    /// Serve each new visitor a unique generated username as the prefilled defaultUsername.
+    #[serde(rename = "autoGenerateUsername", skip_serializing_if = "Option::is_none")]
+    pub auto_generate_username: Option<bool>,
+    /// Comments from Simple SSO users on this page or domain are verified right away, instead of through an emailed link.
+    #[serde(rename = "autoVerifySimpleSSOComments", skip_serializing_if = "Option::is_none")]
+    pub auto_verify_simple_sso_comments: Option<bool>,
     #[serde(rename = "collapseReplies", skip_serializing_if = "Option::is_none")]
     pub collapse_replies: Option<bool>,
     #[serde(rename = "commentCountFormat", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub comment_count_format: Option<Option<String>>,
     #[serde(rename = "commentHTMLRenderingMode", skip_serializing_if = "Option::is_none")]
     pub comment_html_rendering_mode: Option<models::CommentHtmlRenderingMode>,
+    /// Hold every new or edited comment on this page or domain for moderation, like the tenant-wide setting but scoped.
+    #[serde(rename = "commentsRequireApproval", skip_serializing_if = "Option::is_none")]
+    pub comments_require_approval: Option<bool>,
     #[serde(rename = "commentThreadDeleteMode", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub comment_thread_delete_mode: Option<Option<models::CommentThreadDeletionMode>>,
+    #[serde(rename = "pollCreation", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub poll_creation: Option<Option<models::PollCreationMode>>,
+    #[serde(rename = "pollVoting", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub poll_voting: Option<Option<models::PollVotingMode>>,
     #[serde(rename = "commenterNameFormat", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub commenter_name_format: Option<Option<models::CommenterNameFormats>>,
     #[serde(rename = "countAboveToggle", skip_serializing_if = "Option::is_none")]
@@ -190,6 +206,8 @@ pub struct CustomConfigParameters {
     pub ticket_auto_assign_user_ids: Option<Vec<String>>,
     #[serde(rename = "tos", skip_serializing_if = "Option::is_none")]
     pub tos: Option<Box<models::TosConfig>>,
+    #[serde(rename = "commentTranslation", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub comment_translation: Option<Option<models::CommentTranslationMode>>,
 }
 
 impl CustomConfigParameters {
@@ -201,10 +219,16 @@ impl CustomConfigParameters {
             allow_anon_flag: None,
             allow_anon_votes: None,
             allowed_languages: None,
+            allow_simple_sso_admins: None,
+            auto_generate_username: None,
+            auto_verify_simple_sso_comments: None,
             collapse_replies: None,
             comment_count_format: None,
             comment_html_rendering_mode: None,
+            comments_require_approval: None,
             comment_thread_delete_mode: None,
+            poll_creation: None,
+            poll_voting: None,
             commenter_name_format: None,
             count_above_toggle: None,
             custom_css: None,
@@ -283,6 +307,7 @@ impl CustomConfigParameters {
             ticket_max_file_size: None,
             ticket_auto_assign_user_ids: None,
             tos: None,
+            comment_translation: None,
         }
     }
 }

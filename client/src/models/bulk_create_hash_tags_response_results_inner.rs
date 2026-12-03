@@ -16,7 +16,7 @@ pub struct BulkCreateHashTagsResponseResultsInner {
     #[serde(rename = "status")]
     pub status: models::ApiStatus,
     #[serde(rename = "hashTag", skip_serializing_if = "Option::is_none")]
-    pub hash_tag: Option<Box<models::TenantHashTag>>,
+    pub hash_tag: Option<Box<models::ApiHashTag>>,
     #[serde(rename = "reason", skip_serializing_if = "Option::is_none")]
     pub reason: Option<String>,
     #[serde(rename = "code", skip_serializing_if = "Option::is_none")]

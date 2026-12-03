@@ -30,6 +30,7 @@ Name | Type | Description | Notes
 **is_spam** | Option<**bool**> |  | [optional]
 **anon_user_id** | Option<**String**> |  | [optional]
 **feedback_ids** | Option<**Vec<String>**> |  | [optional]
+**poll** | Option<[**models::CommentPoll**](CommentPoll.md)> |  | [optional]
 **requires_verification** | Option<**bool**> |  | [optional]
 **edit_key** | Option<**String**> |  | [optional]
 **approved** | Option<**bool**> |  | [optional]

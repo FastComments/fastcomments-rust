@@ -16,13 +16,13 @@ pub struct ApiCreateUserBadgeResponse {
     #[serde(rename = "status")]
     pub status: models::ApiStatus,
     #[serde(rename = "userBadge")]
-    pub user_badge: Box<models::UserBadge>,
+    pub user_badge: Box<models::ApiUserBadge>,
     #[serde(rename = "notes", skip_serializing_if = "Option::is_none")]
     pub notes: Option<Vec<String>>,
 }
 
 impl ApiCreateUserBadgeResponse {
-    pub fn new(status: models::ApiStatus, user_badge: models::UserBadge) -> ApiCreateUserBadgeResponse {
+    pub fn new(status: models::ApiStatus, user_badge: models::ApiUserBadge) -> ApiCreateUserBadgeResponse {
         ApiCreateUserBadgeResponse {
             status,
             user_badge: Box::new(user_badge),

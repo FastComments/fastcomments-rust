@@ -13,6 +13,9 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetTranslationsResponse {
+    /// The locale the translations were resolved for. Clients use it to set text direction.
+    #[serde(rename = "locale")]
+    pub locale: String,
     /// Construct a type with a set of properties K of type T
     #[serde(rename = "translations")]
     pub translations: std::collections::HashMap<String, String>,
@@ -21,8 +24,9 @@ pub struct GetTranslationsResponse {
 }
 
 impl GetTranslationsResponse {
-    pub fn new(translations: std::collections::HashMap<String, String>, status: models::ApiStatus) -> GetTranslationsResponse {
+    pub fn new(locale: String, translations: std::collections::HashMap<String, String>, status: models::ApiStatus) -> GetTranslationsResponse {
         GetTranslationsResponse {
+            locale,
             translations,
             status,
         }

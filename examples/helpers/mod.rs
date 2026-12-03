@@ -6,6 +6,8 @@ pub fn comments_params(tenant_id: String, url_id: String, sso_token: Option<Stri
         url_id,
         after_comment_id: None,
         before_comment_id: None,
+        question_id: None,
+        question_value: None,
         page: None,
         direction: None,
         sso: sso_token,

@@ -16,11 +16,11 @@ pub struct GetNotificationsResponse {
     #[serde(rename = "status")]
     pub status: models::ApiStatus,
     #[serde(rename = "notifications")]
-    pub notifications: Vec<models::UserNotification>,
+    pub notifications: Vec<models::ApiUserNotification>,
 }
 
 impl GetNotificationsResponse {
-    pub fn new(status: models::ApiStatus, notifications: Vec<models::UserNotification>) -> GetNotificationsResponse {
+    pub fn new(status: models::ApiStatus, notifications: Vec<models::ApiUserNotification>) -> GetNotificationsResponse {
         GetNotificationsResponse {
             status,
             notifications,

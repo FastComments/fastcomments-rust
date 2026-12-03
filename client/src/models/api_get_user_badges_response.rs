@@ -16,11 +16,11 @@ pub struct ApiGetUserBadgesResponse {
     #[serde(rename = "status")]
     pub status: models::ApiStatus,
     #[serde(rename = "userBadges")]
-    pub user_badges: Vec<models::UserBadge>,
+    pub user_badges: Vec<models::ApiUserBadge>,
 }
 
 impl ApiGetUserBadgesResponse {
-    pub fn new(status: models::ApiStatus, user_badges: Vec<models::UserBadge>) -> ApiGetUserBadgesResponse {
+    pub fn new(status: models::ApiStatus, user_badges: Vec<models::ApiUserBadge>) -> ApiGetUserBadgesResponse {
         ApiGetUserBadgesResponse {
             status,
             user_badges,

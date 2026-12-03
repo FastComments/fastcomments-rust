@@ -1,0 +1,57 @@
+# ApiPendingWebhookEventComment
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**_id** | Option<**String**> |  | [optional]
+**tenant_id** | Option<**String**> |  | [optional]
+**url_id** | Option<**String**> |  | [optional]
+**url** | Option<**String**> |  | [optional]
+**page_title** | Option<**String**> |  | [optional]
+**user_id** | Option<**String**> |  | [optional]
+**anon_user_id** | Option<**String**> |  | [optional]
+**commenter_email** | Option<**String**> |  | [optional]
+**commenter_name** | Option<**String**> |  | [optional]
+**commenter_link** | Option<**String**> |  | [optional]
+**comment** | Option<**String**> |  | [optional]
+**comment_html** | Option<**String**> |  | [optional]
+**parent_id** | Option<**String**> |  | [optional]
+**date** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
+**expire_at** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
+**votes** | Option<**i32**> |  | [optional]
+**votes_up** | Option<**i32**> |  | [optional]
+**votes_down** | Option<**i32**> |  | [optional]
+**flag_count** | Option<**i32**> |  | [optional]
+**rating** | Option<**f64**> |  | [optional]
+**verified** | Option<**bool**> |  | [optional]
+**reviewed** | Option<**bool**> |  | [optional]
+**approved** | Option<**bool**> |  | [optional]
+**imported** | Option<**bool**> |  | [optional]
+**is_spam** | Option<**bool**> |  | [optional]
+**is_deleted** | Option<**bool**> |  | [optional]
+**is_deleted_user** | Option<**bool**> |  | [optional]
+**is_by_admin** | Option<**bool**> |  | [optional]
+**is_by_moderator** | Option<**bool**> |  | [optional]
+**is_pinned** | Option<**bool**> |  | [optional]
+**is_locked** | Option<**bool**> |  | [optional]
+**has_images** | Option<**bool**> |  | [optional]
+**has_links** | Option<**bool**> |  | [optional]
+**has_code** | Option<**bool**> |  | [optional]
+**locale** | Option<**String**> |  | [optional]
+**external_id** | Option<**String**> |  | [optional]
+**external_parent_id** | Option<**String**> |  | [optional]
+**avatar_src** | Option<**String**> |  | [optional]
+**display_label** | Option<**String**> |  | [optional]
+**domain** | Option<**String**> |  | [optional]
+**mentions** | Option<[**Vec<models::CommentUserMentionInfo>**](CommentUserMentionInfo.md)> |  | [optional]
+**hash_tags** | Option<[**Vec<models::CommentUserHashTagInfo>**](CommentUserHashTagInfo.md)> |  | [optional]
+**badges** | Option<[**Vec<models::CommentUserBadgeInfo>**](CommentUserBadgeInfo.md)> |  | [optional]
+**moderation_group_ids** | Option<**Vec<String>**> |  | [optional]
+**feedback_ids** | Option<**Vec<String>**> |  | [optional]
+**poll** | Option<**serde_json::Value**> |  | [optional]
+**meta** | Option<**std::collections::HashMap<String, serde_json::Value>**> | Construct a type with a set of properties K of type T | [optional]
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

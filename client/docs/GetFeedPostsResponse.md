@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**models::ApiStatus**](APIStatus.md) |  | 
-**feed_posts** | [**Vec<models::FeedPost>**](FeedPost.md) |  | 
+**feed_posts** | [**Vec<models::ApiFeedPost>**](APIFeedPost.md) |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -13,6 +13,9 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetV1PageLikes {
+    /// Most recent first. Present when includeUserInfo is passed. Capped at 100 reacts.
+    #[serde(rename = "users", skip_serializing_if = "Option::is_none")]
+    pub users: Option<Vec<models::PageReactUser>>,
     #[serde(rename = "urlIdWS")]
     pub url_id_ws: String,
     #[serde(rename = "didLike")]
@@ -28,6 +31,7 @@ pub struct GetV1PageLikes {
 impl GetV1PageLikes {
     pub fn new(url_id_ws: String, did_like: bool, comment_count: i32, like_count: i32, status: models::ApiStatus) -> GetV1PageLikes {
         GetV1PageLikes {
+            users: None,
             url_id_ws,
             did_like,
             comment_count,

@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **send_profane_to_spam** | Option<**bool**> |  | [optional]
 **has_flex_pricing** | Option<**bool**> |  | [optional]
 **has_auditing** | Option<**bool**> |  | [optional]
+**has_debranding** | Option<**bool**> |  | [optional]
 **flex_last_billed_amount** | Option<**f64**> |  | [optional]
 **de_anon_ip_addr** | Option<**f64**> |  | [optional]
 **meta** | Option<**std::collections::HashMap<String, String>**> | Construct a type with a set of properties K of type T | [optional]

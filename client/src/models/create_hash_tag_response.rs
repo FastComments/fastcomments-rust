@@ -16,11 +16,11 @@ pub struct CreateHashTagResponse {
     #[serde(rename = "status")]
     pub status: models::ApiStatus,
     #[serde(rename = "hashTag")]
-    pub hash_tag: Box<models::TenantHashTag>,
+    pub hash_tag: Box<models::ApiHashTag>,
 }
 
 impl CreateHashTagResponse {
-    pub fn new(status: models::ApiStatus, hash_tag: models::TenantHashTag) -> CreateHashTagResponse {
+    pub fn new(status: models::ApiStatus, hash_tag: models::ApiHashTag) -> CreateHashTagResponse {
         CreateHashTagResponse {
             status,
             hash_tag: Box::new(hash_tag),

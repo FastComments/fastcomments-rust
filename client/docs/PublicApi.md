@@ -30,6 +30,7 @@ Method | HTTP request | Description
 [**get_offline_users**](PublicApi.md#get_offline_users) | **GET** /pages/{tenantId}/users/offline | 
 [**get_online_users**](PublicApi.md#get_online_users) | **GET** /pages/{tenantId}/users/online | 
 [**get_pages_public**](PublicApi.md#get_pages_public) | **GET** /pages/{tenantId} | 
+[**get_poll_voters**](PublicApi.md#get_poll_voters) | **GET** /polls/{tenantId}/{commentId}/voters | 
 [**get_translations**](PublicApi.md#get_translations) | **GET** /translations/{namespace}/{component} | 
 [**get_user_notification_count**](PublicApi.md#get_user_notification_count) | **GET** /user-notifications/get-count | 
 [**get_user_notifications**](PublicApi.md#get_user_notifications) | **GET** /user-notifications | 
@@ -47,6 +48,7 @@ Method | HTTP request | Description
 [**reset_user_notifications**](PublicApi.md#reset_user_notifications) | **POST** /user-notifications/reset | 
 [**search_users**](PublicApi.md#search_users) | **GET** /user-search/{tenantId} | 
 [**set_comment_text**](PublicApi.md#set_comment_text) | **POST** /comments/{tenantId}/{commentId}/update-text | 
+[**translate_comments**](PublicApi.md#translate_comments) | **POST** /comments/{tenantId}/translations | 
 [**un_block_comment_public**](PublicApi.md#un_block_comment_public) | **DELETE** /block-from-comment/{commentId} | 
 [**un_lock_comment**](PublicApi.md#un_lock_comment) | **POST** /comments/{tenantId}/{commentId}/unlock | 
 [**un_pin_comment**](PublicApi.md#un_pin_comment) | **POST** /comments/{tenantId}/{commentId}/unpin | 
@@ -56,6 +58,7 @@ Method | HTTP request | Description
 [**update_user_notification_status**](PublicApi.md#update_user_notification_status) | **POST** /user-notifications/{notificationId}/mark/{newStatus} | 
 [**upload_image**](PublicApi.md#upload_image) | **POST** /upload-image/{tenantId} | 
 [**vote_comment**](PublicApi.md#vote_comment) | **POST** /comments/{tenantId}/{commentId}/vote | 
+[**vote_poll**](PublicApi.md#vote_poll) | **PUT** /polls/{tenantId}/{commentId}/vote | 
 
 
 
@@ -122,7 +125,7 @@ No authorization required
 
 ## create_comment_public
 
-> models::SaveCommentsResponseWithPresence create_comment_public(tenant_id, url_id, broadcast_id, comment_data, session_id, sso)
+> models::SaveCommentsResponseWithPresence create_comment_public(tenant_id, url_id, broadcast_id, comment_data, session_id, sso, locale)
 
 
 ### Parameters
@@ -136,6 +139,7 @@ Name | Type | Description  | Required | Notes
 **comment_data** | [**CommentData**](CommentData.md) |  | [required] |
 **session_id** | Option<**String**> |  |  |
 **sso** | Option<**String**> |  |  |
+**locale** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -186,7 +190,7 @@ No authorization required
 
 ## create_v1_page_react
 
-> models::CreateV1PageReact create_v1_page_react(tenant_id, url_id, title)
+> models::CreateV1PageReact create_v1_page_react(tenant_id, url_id, title, sso)
 
 
 ### Parameters
@@ -197,6 +201,7 @@ Name | Type | Description  | Required | Notes
 **tenant_id** | **String** |  | [required] |
 **url_id** | **String** |  | [required] |
 **title** | Option<**String**> |  |  |
+**sso** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -216,7 +221,7 @@ No authorization required
 
 ## create_v2_page_react
 
-> models::CreateV1PageReact create_v2_page_react(tenant_id, url_id, id, title)
+> models::CreateV1PageReact create_v2_page_react(tenant_id, url_id, id, title, sso)
 
 
 ### Parameters
@@ -228,6 +233,7 @@ Name | Type | Description  | Required | Notes
 **url_id** | **String** |  | [required] |
 **id** | **String** |  | [required] |
 **title** | Option<**String**> |  |  |
+**sso** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -344,7 +350,7 @@ No authorization required
 
 ## delete_v1_page_react
 
-> models::CreateV1PageReact delete_v1_page_react(tenant_id, url_id)
+> models::CreateV1PageReact delete_v1_page_react(tenant_id, url_id, sso)
 
 
 ### Parameters
@@ -354,6 +360,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **tenant_id** | **String** |  | [required] |
 **url_id** | **String** |  | [required] |
+**sso** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -373,7 +380,7 @@ No authorization required
 
 ## delete_v2_page_react
 
-> models::CreateV1PageReact delete_v2_page_react(tenant_id, url_id, id)
+> models::CreateV1PageReact delete_v2_page_react(tenant_id, url_id, id, sso)
 
 
 ### Parameters
@@ -384,6 +391,7 @@ Name | Type | Description  | Required | Notes
 **tenant_id** | **String** |  | [required] |
 **url_id** | **String** |  | [required] |
 **id** | **String** |  | [required] |
+**sso** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -530,7 +538,7 @@ No authorization required
 
 ## get_comments_public
 
-> models::GetCommentsResponseWithPresencePublicComment get_comments_public(tenant_id, url_id, page, direction, sso, skip, skip_children, limit, limit_children, count_children, fetch_page_for_comment_id, include_config, count_all, includei10n, locale, modules, is_crawler, include_notification_count, as_tree, max_tree_depth, use_full_translation_ids, parent_id, search_text, hash_tags, user_id, custom_config_str, after_comment_id, before_comment_id)
+> models::GetCommentsResponseWithPresencePublicComment get_comments_public(tenant_id, url_id, page, direction, sso, skip, skip_children, limit, limit_children, count_children, fetch_page_for_comment_id, include_config, count_all, includei10n, locale, modules, is_crawler, include_notification_count, as_tree, max_tree_depth, use_full_translation_ids, parent_id, search_text, hash_tags, user_id, custom_config_str, after_comment_id, before_comment_id, question_id, question_value)
 
 
  req tenantId urlId
@@ -568,6 +576,8 @@ Name | Type | Description  | Required | Notes
 **custom_config_str** | Option<**String**> |  |  |
 **after_comment_id** | Option<**String**> |  |  |
 **before_comment_id** | Option<**String**> |  |  |
+**question_id** | Option<**String**> |  |  |
+**question_value** | Option<**i32**> |  |  |
 
 ### Return type
 
@@ -912,6 +922,41 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## get_poll_voters
+
+> models::GetPollVoterNamesSuccessResponse get_poll_voters(tenant_id, comment_id, url_id, page, search, sso)
+
+
+Who voted for which option. Anonymous polls never answer, admins-only polls answer only for an admin or moderator.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**comment_id** | **String** |  | [required] |
+**url_id** | Option<**String**> |  |  |
+**page** | Option<**i32**> |  |  |
+**search** | Option<**String**> |  |  |
+**sso** | Option<**String**> |  |  |
+
+### Return type
+
+[**models::GetPollVoterNamesSuccessResponse**](GetPollVoterNamesSuccessResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## get_translations
 
 > models::GetTranslationsResponse get_translations(namespace, component, locale, use_full_translation_ids)
@@ -1104,7 +1149,7 @@ No authorization required
 
 ## get_v1_page_likes
 
-> models::GetV1PageLikes get_v1_page_likes(tenant_id, url_id)
+> models::GetV1PageLikes get_v1_page_likes(tenant_id, url_id, sso, include_user_info)
 
 
 ### Parameters
@@ -1114,6 +1159,8 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **tenant_id** | **String** |  | [required] |
 **url_id** | **String** |  | [required] |
+**sso** | Option<**String**> |  |  |
+**include_user_info** | Option<[**PageReactIncludeUserInfo**](PageReactIncludeUserInfo.md)> | When set, returns the users who liked the page (avatars and usernames). Only \"public\" is accepted, which omits private profiles. |  |
 
 ### Return type
 
@@ -1133,7 +1180,7 @@ No authorization required
 
 ## get_v2_page_react_users
 
-> models::GetV2PageReactUsersResponse get_v2_page_react_users(tenant_id, url_id, id)
+> models::GetV2PageReactUsersResponse get_v2_page_react_users(tenant_id, url_id, id, sso)
 
 
 ### Parameters
@@ -1144,6 +1191,7 @@ Name | Type | Description  | Required | Notes
 **tenant_id** | **String** |  | [required] |
 **url_id** | **String** |  | [required] |
 **id** | **String** |  | [required] |
+**sso** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -1163,7 +1211,7 @@ No authorization required
 
 ## get_v2_page_reacts
 
-> models::GetV2PageReacts get_v2_page_reacts(tenant_id, url_id)
+> models::GetV2PageReacts get_v2_page_reacts(tenant_id, url_id, sso, include_user_info)
 
 
 ### Parameters
@@ -1173,6 +1221,8 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **tenant_id** | **String** |  | [required] |
 **url_id** | **String** |  | [required] |
+**sso** | Option<**String**> |  |  |
+**include_user_info** | Option<[**PageReactIncludeUserInfo**](PageReactIncludeUserInfo.md)> | When set, returns the users for each react id (avatars and usernames). Only \"public\" is accepted, which omits private profiles. |  |
 
 ### Return type
 
@@ -1426,6 +1476,40 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::PublicApiSetCommentTextResponse**](PublicAPISetCommentTextResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## translate_comments
+
+> models::CommentTranslationsResponse translate_comments(tenant_id, url_id, comment_translations_request, sso, locale)
+
+
+Translates the given comments into the widget locale. Only available when the matching widget customization rule has Comment Translation set to Automatic or Manual.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**url_id** | **String** |  | [required] |
+**comment_translations_request** | [**CommentTranslationsRequest**](CommentTranslationsRequest.md) |  | [required] |
+**sso** | Option<**String**> |  |  |
+**locale** | Option<**String**> |  |  |
+
+### Return type
+
+[**models::CommentTranslationsResponse**](CommentTranslationsResponse.md)
 
 ### Authorization
 
@@ -1718,6 +1802,39 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::VoteResponse**](VoteResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## vote_poll
+
+> models::VotePollResponse vote_poll(tenant_id, comment_id, vote_poll_body, url_id, broadcast_id, sso)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tenant_id** | **String** |  | [required] |
+**comment_id** | **String** |  | [required] |
+**vote_poll_body** | [**VotePollBody**](VotePollBody.md) |  | [required] |
+**url_id** | Option<**String**> |  |  |
+**broadcast_id** | Option<**String**> |  |  |
+**sso** | Option<**String**> |  |  |
+
+### Return type
+
+[**models::VotePollResponse**](VotePollResponse.md)
 
 ### Authorization
 

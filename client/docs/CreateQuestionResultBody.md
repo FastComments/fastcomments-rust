@@ -5,7 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **url_id** | **String** |  | 
-**value** | **f64** |  | 
+**value** | Option<**f64**> | Required unless values is given. For multi-choice questions this is derived from values. | [optional]
+**values** | Option<**Vec<f64>**> | Selected option indexes for multi-choice questions. | [optional]
 **question_id** | **String** |  | 
 **anon_user_id** | Option<**String**> |  | [optional]
 **user_id** | Option<**String**> |  | [optional]

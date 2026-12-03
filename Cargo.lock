@@ -256,7 +256,7 @@ dependencies = [
 
 [[package]]
 name = "fastcomments-sdk"
-version = "3.0.2"
+version = "4.0.0"
 dependencies = [
  "base64 0.22.1",
  "chrono",

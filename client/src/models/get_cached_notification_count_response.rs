@@ -16,11 +16,11 @@ pub struct GetCachedNotificationCountResponse {
     #[serde(rename = "status")]
     pub status: models::ApiStatus,
     #[serde(rename = "data")]
-    pub data: Box<models::UserNotificationCount>,
+    pub data: Box<models::ApiUserNotificationCount>,
 }
 
 impl GetCachedNotificationCountResponse {
-    pub fn new(status: models::ApiStatus, data: models::UserNotificationCount) -> GetCachedNotificationCountResponse {
+    pub fn new(status: models::ApiStatus, data: models::ApiUserNotificationCount) -> GetCachedNotificationCountResponse {
         GetCachedNotificationCountResponse {
             status,
             data: Box::new(data),

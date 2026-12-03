@@ -63,6 +63,8 @@ pub struct ApiTenant {
     pub has_flex_pricing: Option<bool>,
     #[serde(rename = "hasAuditing", skip_serializing_if = "Option::is_none")]
     pub has_auditing: Option<bool>,
+    #[serde(rename = "hasDebranding", skip_serializing_if = "Option::is_none")]
+    pub has_debranding: Option<bool>,
     #[serde(rename = "flexLastBilledAmount", skip_serializing_if = "Option::is_none")]
     pub flex_last_billed_amount: Option<f64>,
     #[serde(rename = "deAnonIpAddr", skip_serializing_if = "Option::is_none")]
@@ -100,6 +102,7 @@ impl ApiTenant {
             send_profane_to_spam: None,
             has_flex_pricing: None,
             has_auditing: None,
+            has_debranding: None,
             flex_last_billed_amount: None,
             de_anon_ip_addr: None,
             meta: None,

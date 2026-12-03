@@ -16,11 +16,11 @@ pub struct GetQuestionConfigsResponse {
     #[serde(rename = "status")]
     pub status: models::ApiStatus,
     #[serde(rename = "questionConfigs")]
-    pub question_configs: Vec<models::QuestionConfig>,
+    pub question_configs: Vec<models::ApiQuestionConfig>,
 }
 
 impl GetQuestionConfigsResponse {
-    pub fn new(status: models::ApiStatus, question_configs: Vec<models::QuestionConfig>) -> GetQuestionConfigsResponse {
+    pub fn new(status: models::ApiStatus, question_configs: Vec<models::ApiQuestionConfig>) -> GetQuestionConfigsResponse {
         GetQuestionConfigsResponse {
             status,
             question_configs,

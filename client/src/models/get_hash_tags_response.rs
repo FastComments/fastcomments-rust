@@ -16,11 +16,11 @@ pub struct GetHashTagsResponse {
     #[serde(rename = "status")]
     pub status: models::ApiStatus,
     #[serde(rename = "hashTags")]
-    pub hash_tags: Vec<models::TenantHashTag>,
+    pub hash_tags: Vec<models::ApiHashTag>,
 }
 
 impl GetHashTagsResponse {
-    pub fn new(status: models::ApiStatus, hash_tags: Vec<models::TenantHashTag>) -> GetHashTagsResponse {
+    pub fn new(status: models::ApiStatus, hash_tags: Vec<models::ApiHashTag>) -> GetHashTagsResponse {
         GetHashTagsResponse {
             status,
             hash_tags,

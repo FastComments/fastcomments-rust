@@ -42,7 +42,8 @@ pub struct CreateCommentPublicParams {
     pub broadcast_id: String,
     pub comment_data: models::CommentData,
     pub session_id: Option<String>,
-    pub sso: Option<String>
+    pub sso: Option<String>,
+    pub locale: Option<String>
 }
 
 /// struct for passing parameters to the method [`create_feed_post_public`]
@@ -59,7 +60,8 @@ pub struct CreateFeedPostPublicParams {
 pub struct CreateV1PageReactParams {
     pub tenant_id: String,
     pub url_id: String,
-    pub title: Option<String>
+    pub title: Option<String>,
+    pub sso: Option<String>
 }
 
 /// struct for passing parameters to the method [`create_v2_page_react`]
@@ -68,7 +70,8 @@ pub struct CreateV2PageReactParams {
     pub tenant_id: String,
     pub url_id: String,
     pub id: String,
-    pub title: Option<String>
+    pub title: Option<String>,
+    pub sso: Option<String>
 }
 
 /// struct for passing parameters to the method [`delete_comment_public`]
@@ -106,7 +109,8 @@ pub struct DeleteFeedPostPublicParams {
 #[derive(Clone, Debug)]
 pub struct DeleteV1PageReactParams {
     pub tenant_id: String,
-    pub url_id: String
+    pub url_id: String,
+    pub sso: Option<String>
 }
 
 /// struct for passing parameters to the method [`delete_v2_page_react`]
@@ -114,7 +118,8 @@ pub struct DeleteV1PageReactParams {
 pub struct DeleteV2PageReactParams {
     pub tenant_id: String,
     pub url_id: String,
-    pub id: String
+    pub id: String,
+    pub sso: Option<String>
 }
 
 /// struct for passing parameters to the method [`flag_comment_public`]
@@ -186,7 +191,9 @@ pub struct GetCommentsPublicParams {
     pub user_id: Option<String>,
     pub custom_config_str: Option<String>,
     pub after_comment_id: Option<String>,
-    pub before_comment_id: Option<String>
+    pub before_comment_id: Option<String>,
+    pub question_id: Option<String>,
+    pub question_value: Option<i32>
 }
 
 /// struct for passing parameters to the method [`get_event_log`]
@@ -295,6 +302,17 @@ pub struct GetPagesPublicParams {
     pub has_comments: Option<bool>
 }
 
+/// struct for passing parameters to the method [`get_poll_voters`]
+#[derive(Clone, Debug)]
+pub struct GetPollVotersParams {
+    pub tenant_id: String,
+    pub comment_id: String,
+    pub url_id: Option<String>,
+    pub page: Option<i32>,
+    pub search: Option<String>,
+    pub sso: Option<String>
+}
+
 /// struct for passing parameters to the method [`get_translations`]
 #[derive(Clone, Debug)]
 pub struct GetTranslationsParams {
@@ -357,7 +375,10 @@ pub struct GetUsersInfoParams {
 #[derive(Clone, Debug)]
 pub struct GetV1PageLikesParams {
     pub tenant_id: String,
-    pub url_id: String
+    pub url_id: String,
+    pub sso: Option<String>,
+    /// When set, returns the users who liked the page (avatars and usernames). Only \"public\" is accepted, which omits private profiles.
+    pub include_user_info: Option<models::PageReactIncludeUserInfo>
 }
 
 /// struct for passing parameters to the method [`get_v2_page_react_users`]
@@ -365,14 +386,18 @@ pub struct GetV1PageLikesParams {
 pub struct GetV2PageReactUsersParams {
     pub tenant_id: String,
     pub url_id: String,
-    pub id: String
+    pub id: String,
+    pub sso: Option<String>
 }
 
 /// struct for passing parameters to the method [`get_v2_page_reacts`]
 #[derive(Clone, Debug)]
 pub struct GetV2PageReactsParams {
     pub tenant_id: String,
-    pub url_id: String
+    pub url_id: String,
+    pub sso: Option<String>,
+    /// When set, returns the users for each react id (avatars and usernames). Only \"public\" is accepted, which omits private profiles.
+    pub include_user_info: Option<models::PageReactIncludeUserInfo>
 }
 
 /// struct for passing parameters to the method [`lock_comment`]
@@ -443,6 +468,16 @@ pub struct SetCommentTextParams {
     pub comment_text_update_request: models::CommentTextUpdateRequest,
     pub edit_key: Option<String>,
     pub sso: Option<String>
+}
+
+/// struct for passing parameters to the method [`translate_comments`]
+#[derive(Clone, Debug)]
+pub struct TranslateCommentsParams {
+    pub tenant_id: String,
+    pub url_id: String,
+    pub comment_translations_request: models::CommentTranslationsRequest,
+    pub sso: Option<String>,
+    pub locale: Option<String>
 }
 
 /// struct for passing parameters to the method [`un_block_comment_public`]
@@ -532,6 +567,17 @@ pub struct VoteCommentParams {
     pub broadcast_id: String,
     pub vote_body_params: models::VoteBodyParams,
     pub session_id: Option<String>,
+    pub sso: Option<String>
+}
+
+/// struct for passing parameters to the method [`vote_poll`]
+#[derive(Clone, Debug)]
+pub struct VotePollParams {
+    pub tenant_id: String,
+    pub comment_id: String,
+    pub vote_poll_body: models::VotePollBody,
+    pub url_id: Option<String>,
+    pub broadcast_id: Option<String>,
     pub sso: Option<String>
 }
 
@@ -749,6 +795,14 @@ pub enum GetPagesPublicError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_poll_voters`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetPollVotersError {
+    DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_translations`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -888,6 +942,14 @@ pub enum SetCommentTextError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`translate_comments`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TranslateCommentsError {
+    DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`un_block_comment_public`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -955,6 +1017,14 @@ pub enum UploadImageError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum VoteCommentError {
+    DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`vote_poll`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum VotePollError {
     DefaultResponse(models::ApiError),
     UnknownValue(serde_json::Value),
 }
@@ -1051,6 +1121,9 @@ pub async fn create_comment_public(configuration: &configuration::Configuration,
     if let Some(ref param_value) = params.sso {
         req_builder = req_builder.query(&[("sso", &param_value.to_string())]);
     }
+    if let Some(ref param_value) = params.locale {
+        req_builder = req_builder.query(&[("locale", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
@@ -1131,6 +1204,9 @@ pub async fn create_v1_page_react(configuration: &configuration::Configuration, 
     if let Some(ref param_value) = params.title {
         req_builder = req_builder.query(&[("title", &param_value.to_string())]);
     }
+    if let Some(ref param_value) = params.sso {
+        req_builder = req_builder.query(&[("sso", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
@@ -1169,6 +1245,9 @@ pub async fn create_v2_page_react(configuration: &configuration::Configuration, 
     req_builder = req_builder.query(&[("id", &params.id.to_string())]);
     if let Some(ref param_value) = params.title {
         req_builder = req_builder.query(&[("title", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.sso {
+        req_builder = req_builder.query(&[("sso", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
@@ -1328,6 +1407,9 @@ pub async fn delete_v1_page_react(configuration: &configuration::Configuration, 
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     req_builder = req_builder.query(&[("urlId", &params.url_id.to_string())]);
+    if let Some(ref param_value) = params.sso {
+        req_builder = req_builder.query(&[("sso", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
@@ -1364,6 +1446,9 @@ pub async fn delete_v2_page_react(configuration: &configuration::Configuration, 
 
     req_builder = req_builder.query(&[("urlId", &params.url_id.to_string())]);
     req_builder = req_builder.query(&[("id", &params.id.to_string())]);
+    if let Some(ref param_value) = params.sso {
+        req_builder = req_builder.query(&[("sso", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
@@ -1652,6 +1737,12 @@ pub async fn get_comments_public(configuration: &configuration::Configuration, p
     }
     if let Some(ref param_value) = params.before_comment_id {
         req_builder = req_builder.query(&[("beforeCommentId", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.question_id {
+        req_builder = req_builder.query(&[("questionId", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.question_value {
+        req_builder = req_builder.query(&[("questionValue", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
@@ -2117,6 +2208,53 @@ pub async fn get_pages_public(configuration: &configuration::Configuration, para
     }
 }
 
+/// Who voted for which option. Anonymous polls never answer, admins-only polls answer only for an admin or moderator.
+pub async fn get_poll_voters(configuration: &configuration::Configuration, params: GetPollVotersParams) -> Result<models::GetPollVoterNamesSuccessResponse, Error<GetPollVotersError>> {
+
+    let uri_str = format!("{}/polls/{tenantId}/{commentId}/voters", configuration.base_path, tenantId=crate::client::apis::urlencode(params.tenant_id), commentId=crate::client::apis::urlencode(params.comment_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = params.url_id {
+        req_builder = req_builder.query(&[("urlId", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.search {
+        req_builder = req_builder.query(&[("search", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.sso {
+        req_builder = req_builder.query(&[("sso", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetPollVoterNamesSuccessResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetPollVoterNamesSuccessResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetPollVotersError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn get_translations(configuration: &configuration::Configuration, params: GetTranslationsParams) -> Result<models::GetTranslationsResponse, Error<GetTranslationsError>> {
 
     let uri_str = format!("{}/translations/{namespace}/{component}", configuration.base_path, namespace=crate::client::apis::urlencode(params.namespace), component=crate::client::apis::urlencode(params.component));
@@ -2385,6 +2523,12 @@ pub async fn get_v1_page_likes(configuration: &configuration::Configuration, par
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     req_builder = req_builder.query(&[("urlId", &params.url_id.to_string())]);
+    if let Some(ref param_value) = params.sso {
+        req_builder = req_builder.query(&[("sso", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.include_user_info {
+        req_builder = req_builder.query(&[("includeUserInfo", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
@@ -2421,6 +2565,9 @@ pub async fn get_v2_page_react_users(configuration: &configuration::Configuratio
 
     req_builder = req_builder.query(&[("urlId", &params.url_id.to_string())]);
     req_builder = req_builder.query(&[("id", &params.id.to_string())]);
+    if let Some(ref param_value) = params.sso {
+        req_builder = req_builder.query(&[("sso", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
@@ -2456,6 +2603,12 @@ pub async fn get_v2_page_reacts(configuration: &configuration::Configuration, pa
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     req_builder = req_builder.query(&[("urlId", &params.url_id.to_string())]);
+    if let Some(ref param_value) = params.sso {
+        req_builder = req_builder.query(&[("sso", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.include_user_info {
+        req_builder = req_builder.query(&[("includeUserInfo", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
@@ -2818,6 +2971,49 @@ pub async fn set_comment_text(configuration: &configuration::Configuration, para
     } else {
         let content = resp.text().await?;
         let entity: Option<SetCommentTextError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Translates the given comments into the widget locale. Only available when the matching widget customization rule has Comment Translation set to Automatic or Manual.
+pub async fn translate_comments(configuration: &configuration::Configuration, params: TranslateCommentsParams) -> Result<models::CommentTranslationsResponse, Error<TranslateCommentsError>> {
+
+    let uri_str = format!("{}/comments/{tenantId}/translations", configuration.base_path, tenantId=crate::client::apis::urlencode(params.tenant_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    req_builder = req_builder.query(&[("urlId", &params.url_id.to_string())]);
+    if let Some(ref param_value) = params.sso {
+        req_builder = req_builder.query(&[("sso", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.locale {
+        req_builder = req_builder.query(&[("locale", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&params.comment_translations_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CommentTranslationsResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CommentTranslationsResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TranslateCommentsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -3185,6 +3381,50 @@ pub async fn vote_comment(configuration: &configuration::Configuration, params: 
     } else {
         let content = resp.text().await?;
         let entity: Option<VoteCommentError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn vote_poll(configuration: &configuration::Configuration, params: VotePollParams) -> Result<models::VotePollResponse, Error<VotePollError>> {
+
+    let uri_str = format!("{}/polls/{tenantId}/{commentId}/vote", configuration.base_path, tenantId=crate::client::apis::urlencode(params.tenant_id), commentId=crate::client::apis::urlencode(params.comment_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
+
+    if let Some(ref param_value) = params.url_id {
+        req_builder = req_builder.query(&[("urlId", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.broadcast_id {
+        req_builder = req_builder.query(&[("broadcastId", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.sso {
+        req_builder = req_builder.query(&[("sso", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&params.vote_poll_body);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::VotePollResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::VotePollResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<VotePollError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

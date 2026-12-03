@@ -10,10 +10,16 @@ Name | Type | Description | Notes
 **allow_anon_flag** | Option<**bool**> |  | [optional]
 **allow_anon_votes** | Option<**bool**> |  | [optional]
 **allowed_languages** | Option<**Vec<String>**> |  | [optional]
+**allow_simple_sso_admins** | Option<**bool**> | Simple SSO users on this page or domain can be admins and moderators: they keep those flags and pick them up from a matching email. | [optional]
+**auto_generate_username** | Option<**bool**> | Serve each new visitor a unique generated username as the prefilled defaultUsername. | [optional]
+**auto_verify_simple_sso_comments** | Option<**bool**> | Comments from Simple SSO users on this page or domain are verified right away, instead of through an emailed link. | [optional]
 **collapse_replies** | Option<**bool**> |  | [optional]
 **comment_count_format** | Option<**String**> |  | [optional]
 **comment_html_rendering_mode** | Option<[**models::CommentHtmlRenderingMode**](CommentHTMLRenderingMode.md)> |  | [optional]
+**comments_require_approval** | Option<**bool**> | Hold every new or edited comment on this page or domain for moderation, like the tenant-wide setting but scoped. | [optional]
 **comment_thread_delete_mode** | Option<[**models::CommentThreadDeletionMode**](CommentThreadDeletionMode.md)> |  | [optional]
+**poll_creation** | Option<[**models::PollCreationMode**](PollCreationMode.md)> |  | [optional]
+**poll_voting** | Option<[**models::PollVotingMode**](PollVotingMode.md)> |  | [optional]
 **commenter_name_format** | Option<[**models::CommenterNameFormats**](CommenterNameFormats.md)> |  | [optional]
 **count_above_toggle** | Option<**i32**> |  | [optional]
 **custom_css** | Option<**String**> |  | [optional]
@@ -92,6 +98,7 @@ Name | Type | Description | Notes
 **ticket_max_file_size** | Option<**i32**> |  | [optional]
 **ticket_auto_assign_user_ids** | Option<**Vec<String>**> |  | [optional]
 **tos** | Option<[**models::TosConfig**](TOSConfig.md)> |  | [optional]
+**comment_translation** | Option<[**models::CommentTranslationMode**](CommentTranslationMode.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

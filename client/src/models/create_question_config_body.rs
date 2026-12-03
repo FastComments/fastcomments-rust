@@ -19,6 +19,7 @@ pub struct CreateQuestionConfigBody {
     pub question: String,
     #[serde(rename = "helpText", skip_serializing_if = "Option::is_none")]
     pub help_text: Option<String>,
+    /// One of nps, slider, star, thumbs, choice, multi, emoji, scale. choice, multi, emoji and scale take their labels from customOptions (choice/multi 2-20 options, emoji/scale 3-7).
     #[serde(rename = "type")]
     pub r#type: String,
     #[serde(rename = "numStars", skip_serializing_if = "Option::is_none")]
@@ -34,11 +35,19 @@ pub struct CreateQuestionConfigBody {
     #[serde(rename = "labelPositive", skip_serializing_if = "Option::is_none")]
     pub label_positive: Option<String>,
     #[serde(rename = "customOptions", skip_serializing_if = "Option::is_none")]
-    pub custom_options: Option<Vec<models::QuestionConfigCustomOptionsInner>>,
+    pub custom_options: Option<Vec<models::CreateQuestionConfigBodyCustomOptionsInner>>,
     #[serde(rename = "subQuestionIds", skip_serializing_if = "Option::is_none")]
     pub sub_question_ids: Option<Vec<String>>,
     #[serde(rename = "alwaysShowSubQuestions", skip_serializing_if = "Option::is_none")]
     pub always_show_sub_questions: Option<bool>,
+    /// Show a sub-question only when this question's answer matches its rule.
+    #[serde(rename = "subQuestionConditions", skip_serializing_if = "Option::is_none")]
+    pub sub_question_conditions: Option<Vec<models::SubQuestionCondition>>,
+    #[serde(rename = "commentBoxCondition", skip_serializing_if = "Option::is_none")]
+    pub comment_box_condition: Option<Box<models::QuestionCondition>>,
+    /// Comment box placeholder when commentBoxCondition reveals it.
+    #[serde(rename = "commentBoxPrompt", skip_serializing_if = "Option::is_none")]
+    pub comment_box_prompt: Option<String>,
     #[serde(rename = "reportingOrder")]
     pub reporting_order: f64,
 }
@@ -59,6 +68,9 @@ impl CreateQuestionConfigBody {
             custom_options: None,
             sub_question_ids: None,
             always_show_sub_questions: None,
+            sub_question_conditions: None,
+            comment_box_condition: None,
+            comment_box_prompt: None,
             reporting_order,
         }
     }

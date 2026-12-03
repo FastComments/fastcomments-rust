@@ -14,13 +14,13 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetTenantManualBadgesResponse {
     #[serde(rename = "badges")]
-    pub badges: Vec<models::TenantBadge>,
+    pub badges: Vec<models::ModerationTenantBadge>,
     #[serde(rename = "status")]
     pub status: models::ApiStatus,
 }
 
 impl GetTenantManualBadgesResponse {
-    pub fn new(badges: Vec<models::TenantBadge>, status: models::ApiStatus) -> GetTenantManualBadgesResponse {
+    pub fn new(badges: Vec<models::ModerationTenantBadge>, status: models::ApiStatus) -> GetTenantManualBadgesResponse {
         GetTenantManualBadgesResponse {
             badges,
             status,

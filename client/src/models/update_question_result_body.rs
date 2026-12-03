@@ -21,6 +21,9 @@ pub struct UpdateQuestionResultBody {
     pub user_id: Option<String>,
     #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
     pub value: Option<f64>,
+    /// Selected option indexes for multi-choice questions.
+    #[serde(rename = "values", skip_serializing_if = "Option::is_none")]
+    pub values: Option<Vec<f64>>,
     #[serde(rename = "commentId", skip_serializing_if = "Option::is_none")]
     pub comment_id: Option<String>,
     #[serde(rename = "questionId", skip_serializing_if = "Option::is_none")]
@@ -36,6 +39,7 @@ impl UpdateQuestionResultBody {
             anon_user_id: None,
             user_id: None,
             value: None,
+            values: None,
             comment_id: None,
             question_id: None,
             meta: None,

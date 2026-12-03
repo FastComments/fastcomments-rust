@@ -16,11 +16,11 @@ pub struct CreateModeratorResponse {
     #[serde(rename = "status")]
     pub status: models::ApiStatus,
     #[serde(rename = "moderator")]
-    pub moderator: Box<models::Moderator>,
+    pub moderator: Box<models::ApiModerator>,
 }
 
 impl CreateModeratorResponse {
-    pub fn new(status: models::ApiStatus, moderator: models::Moderator) -> CreateModeratorResponse {
+    pub fn new(status: models::ApiStatus, moderator: models::ApiModerator) -> CreateModeratorResponse {
         CreateModeratorResponse {
             status,
             moderator: Box::new(moderator),

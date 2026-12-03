@@ -16,11 +16,11 @@ pub struct GetPendingWebhookEventsResponse {
     #[serde(rename = "status")]
     pub status: models::ApiStatus,
     #[serde(rename = "pendingWebhookEvents")]
-    pub pending_webhook_events: Vec<models::PendingCommentToSyncOutbound>,
+    pub pending_webhook_events: Vec<models::ApiPendingWebhookEvent>,
 }
 
 impl GetPendingWebhookEventsResponse {
-    pub fn new(status: models::ApiStatus, pending_webhook_events: Vec<models::PendingCommentToSyncOutbound>) -> GetPendingWebhookEventsResponse {
+    pub fn new(status: models::ApiStatus, pending_webhook_events: Vec<models::ApiPendingWebhookEvent>) -> GetPendingWebhookEventsResponse {
         GetPendingWebhookEventsResponse {
             status,
             pending_webhook_events,

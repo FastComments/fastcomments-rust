@@ -16,11 +16,11 @@ pub struct CombineQuestionResultsWithCommentsResponse {
     #[serde(rename = "status")]
     pub status: models::ApiStatus,
     #[serde(rename = "data")]
-    pub data: Box<models::FindCommentsByRangeResponse>,
+    pub data: Box<models::ApiQuestionResultsWithComments>,
 }
 
 impl CombineQuestionResultsWithCommentsResponse {
-    pub fn new(status: models::ApiStatus, data: models::FindCommentsByRangeResponse) -> CombineQuestionResultsWithCommentsResponse {
+    pub fn new(status: models::ApiStatus, data: models::ApiQuestionResultsWithComments) -> CombineQuestionResultsWithCommentsResponse {
         CombineQuestionResultsWithCommentsResponse {
             status,
             data: Box::new(data),

@@ -12,7 +12,6 @@ Name | Type | Description | Notes
 **payment_frequency** | Option<**f64**> |  | [optional]
 **billing_info_valid** | Option<**bool**> |  | [optional]
 **billing_handled_externally** | Option<**bool**> |  | [optional]
-**created_by** | Option<**String**> |  | [optional]
 **is_setup** | Option<**bool**> |  | [optional]
 **billing_info** | Option<[**models::BillingInfo**](BillingInfo.md)> |  | [optional]
 **stripe_customer_id** | Option<**String**> |  | [optional]

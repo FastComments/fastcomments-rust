@@ -16,11 +16,11 @@ pub struct GetQuestionResultsResponse {
     #[serde(rename = "status")]
     pub status: models::ApiStatus,
     #[serde(rename = "questionResults")]
-    pub question_results: Vec<models::QuestionResult>,
+    pub question_results: Vec<models::ApiQuestionResult>,
 }
 
 impl GetQuestionResultsResponse {
-    pub fn new(status: models::ApiStatus, question_results: Vec<models::QuestionResult>) -> GetQuestionResultsResponse {
+    pub fn new(status: models::ApiStatus, question_results: Vec<models::ApiQuestionResult>) -> GetQuestionResultsResponse {
         GetQuestionResultsResponse {
             status,
             question_results,

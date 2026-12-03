@@ -19,6 +19,7 @@ pub struct UpdateQuestionConfigBody {
     pub question: Option<String>,
     #[serde(rename = "helpText", skip_serializing_if = "Option::is_none")]
     pub help_text: Option<String>,
+    /// One of nps, slider, star, thumbs, choice, multi, emoji, scale.
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
     #[serde(rename = "numStars", skip_serializing_if = "Option::is_none")]
@@ -34,11 +35,17 @@ pub struct UpdateQuestionConfigBody {
     #[serde(rename = "labelPositive", skip_serializing_if = "Option::is_none")]
     pub label_positive: Option<String>,
     #[serde(rename = "customOptions", skip_serializing_if = "Option::is_none")]
-    pub custom_options: Option<Vec<models::QuestionConfigCustomOptionsInner>>,
+    pub custom_options: Option<Vec<models::CreateQuestionConfigBodyCustomOptionsInner>>,
     #[serde(rename = "subQuestionIds", skip_serializing_if = "Option::is_none")]
     pub sub_question_ids: Option<Vec<String>>,
     #[serde(rename = "alwaysShowSubQuestions", skip_serializing_if = "Option::is_none")]
     pub always_show_sub_questions: Option<bool>,
+    #[serde(rename = "subQuestionConditions", skip_serializing_if = "Option::is_none")]
+    pub sub_question_conditions: Option<Vec<models::SubQuestionCondition>>,
+    #[serde(rename = "commentBoxCondition", skip_serializing_if = "Option::is_none")]
+    pub comment_box_condition: Option<Box<models::QuestionCondition>>,
+    #[serde(rename = "commentBoxPrompt", skip_serializing_if = "Option::is_none")]
+    pub comment_box_prompt: Option<String>,
     #[serde(rename = "reportingOrder", skip_serializing_if = "Option::is_none")]
     pub reporting_order: Option<f64>,
 }
@@ -59,6 +66,9 @@ impl UpdateQuestionConfigBody {
             custom_options: None,
             sub_question_ids: None,
             always_show_sub_questions: None,
+            sub_question_conditions: None,
+            comment_box_condition: None,
+            comment_box_prompt: None,
             reporting_order: None,
         }
     }

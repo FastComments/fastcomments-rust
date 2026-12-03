@@ -25,6 +25,8 @@ pub struct EventLogEntry {
     pub broadcast_id: String,
     #[serde(rename = "data")]
     pub data: String,
+    #[serde(rename = "domain", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub domain: Option<Option<String>>,
 }
 
 impl EventLogEntry {
@@ -36,6 +38,7 @@ impl EventLogEntry {
             url_id,
             broadcast_id,
             data,
+            domain: None,
         }
     }
 }

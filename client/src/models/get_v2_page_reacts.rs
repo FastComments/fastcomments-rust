@@ -13,6 +13,9 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetV2PageReacts {
+    /// One entry per react, most recent first. Present when includeUserInfo is passed. Capped at 100 reacts.
+    #[serde(rename = "users", skip_serializing_if = "Option::is_none")]
+    pub users: Option<Vec<models::PageCustomReactUser>>,
     #[serde(rename = "reactedIds", skip_serializing_if = "Option::is_none")]
     pub reacted_ids: Option<Vec<String>>,
     /// Construct a type with a set of properties K of type T
@@ -25,6 +28,7 @@ pub struct GetV2PageReacts {
 impl GetV2PageReacts {
     pub fn new(status: models::ApiStatus) -> GetV2PageReacts {
         GetV2PageReacts {
+            users: None,
             reacted_ids: None,
             counts: None,
             status,

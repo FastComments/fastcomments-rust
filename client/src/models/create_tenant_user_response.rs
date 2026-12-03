@@ -16,11 +16,11 @@ pub struct CreateTenantUserResponse {
     #[serde(rename = "status")]
     pub status: models::ApiStatus,
     #[serde(rename = "tenantUser")]
-    pub tenant_user: Box<models::User>,
+    pub tenant_user: Box<models::ApiTenantUser>,
 }
 
 impl CreateTenantUserResponse {
-    pub fn new(status: models::ApiStatus, tenant_user: models::User) -> CreateTenantUserResponse {
+    pub fn new(status: models::ApiStatus, tenant_user: models::ApiTenantUser) -> CreateTenantUserResponse {
         CreateTenantUserResponse {
             status,
             tenant_user: Box::new(tenant_user),

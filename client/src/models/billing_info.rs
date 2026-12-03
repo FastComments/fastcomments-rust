@@ -31,6 +31,9 @@ pub struct BillingInfo {
     /// Email for invoices.
     #[serde(rename = "email", skip_serializing_if = "Option::is_none")]
     pub email: Option<String>,
+    /// VAT / Tax ID for invoices. Only persisted once Stripe has accepted it.
+    #[serde(rename = "vatId", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub vat_id: Option<Option<String>>,
 }
 
 impl BillingInfo {
@@ -44,6 +47,7 @@ impl BillingInfo {
             country,
             currency: None,
             email: None,
+            vat_id: None,
         }
     }
 }

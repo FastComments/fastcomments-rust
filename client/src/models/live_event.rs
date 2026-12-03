@@ -33,6 +33,10 @@ pub struct LiveEvent {
     pub comment: Option<Box<models::PubSubComment>>,
     #[serde(rename = "feedPost", skip_serializing_if = "Option::is_none")]
     pub feed_post: Option<Box<models::FeedPost>>,
+    #[serde(rename = "commentId", skip_serializing_if = "Option::is_none")]
+    pub comment_id: Option<String>,
+    #[serde(rename = "poll", skip_serializing_if = "Option::is_none")]
+    pub poll: Option<Box<models::CommentPollUpdate>>,
     #[serde(rename = "extraInfo", skip_serializing_if = "Option::is_none")]
     pub extra_info: Option<Box<models::LiveEventExtraInfo>>,
     #[serde(rename = "config", skip_serializing_if = "Option::is_none")]
@@ -62,6 +66,8 @@ impl LiveEvent {
             vote: None,
             comment: None,
             feed_post: None,
+            comment_id: None,
+            poll: None,
             extra_info: None,
             config: None,
             is_closed: None,

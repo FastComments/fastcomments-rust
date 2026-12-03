@@ -16,11 +16,11 @@ pub struct GetTenantPackagesResponse {
     #[serde(rename = "status")]
     pub status: models::ApiStatus,
     #[serde(rename = "tenantPackages")]
-    pub tenant_packages: Vec<models::TenantPackage>,
+    pub tenant_packages: Vec<models::ApiTenantPackage>,
 }
 
 impl GetTenantPackagesResponse {
-    pub fn new(status: models::ApiStatus, tenant_packages: Vec<models::TenantPackage>) -> GetTenantPackagesResponse {
+    pub fn new(status: models::ApiStatus, tenant_packages: Vec<models::ApiTenantPackage>) -> GetTenantPackagesResponse {
         GetTenantPackagesResponse {
             status,
             tenant_packages,

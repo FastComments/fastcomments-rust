@@ -111,6 +111,12 @@ pub struct CombineCommentsWithQuestionResultsParams {
     pub limit: Option<f64>
 }
 
+/// struct for passing parameters to the method [`create_agent_tenant`]
+#[derive(Clone, Debug)]
+pub struct CreateAgentTenantParams {
+    pub create_agent_tenant_body: models::CreateAgentTenantBody
+}
+
 /// struct for passing parameters to the method [`create_email_template`]
 #[derive(Clone, Debug)]
 pub struct CreateEmailTemplateParams {
@@ -134,6 +140,13 @@ pub struct CreateFeedPostParams {
 pub struct CreateModeratorParams {
     pub tenant_id: String,
     pub create_moderator_body: models::CreateModeratorBody
+}
+
+/// struct for passing parameters to the method [`create_poll_vote`]
+#[derive(Clone, Debug)]
+pub struct CreatePollVoteParams {
+    pub tenant_id: String,
+    pub create_poll_vote_body: models::CreatePollVoteBody
 }
 
 /// struct for passing parameters to the method [`create_question_config`]
@@ -203,6 +216,13 @@ pub struct CreateVoteParams {
     pub anon_user_id: Option<String>
 }
 
+/// struct for passing parameters to the method [`create_webhook`]
+#[derive(Clone, Debug)]
+pub struct CreateWebhookParams {
+    pub tenant_id: String,
+    pub create_webhook_params: models::CreateWebhookParams
+}
+
 /// struct for passing parameters to the method [`delete_comment`]
 #[derive(Clone, Debug)]
 pub struct DeleteCommentParams {
@@ -267,6 +287,20 @@ pub struct DeletePageParams {
 /// struct for passing parameters to the method [`delete_pending_webhook_event`]
 #[derive(Clone, Debug)]
 pub struct DeletePendingWebhookEventParams {
+    pub tenant_id: String,
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_poll`]
+#[derive(Clone, Debug)]
+pub struct DeletePollParams {
+    pub tenant_id: String,
+    pub comment_id: String
+}
+
+/// struct for passing parameters to the method [`delete_poll_vote`]
+#[derive(Clone, Debug)]
+pub struct DeletePollVoteParams {
     pub tenant_id: String,
     pub id: String
 }
@@ -341,6 +375,13 @@ pub struct DeleteVoteParams {
     pub edit_key: Option<String>
 }
 
+/// struct for passing parameters to the method [`delete_webhook`]
+#[derive(Clone, Debug)]
+pub struct DeleteWebhookParams {
+    pub tenant_id: String,
+    pub id: String
+}
+
 /// struct for passing parameters to the method [`flag_comment`]
 #[derive(Clone, Debug)]
 pub struct FlagCommentParams {
@@ -353,12 +394,49 @@ pub struct FlagCommentParams {
 /// struct for passing parameters to the method [`get_audit_logs`]
 #[derive(Clone, Debug)]
 pub struct GetAuditLogsParams {
+    /// The tenant to read audit logs for.
     pub tenant_id: String,
-    pub limit: Option<f64>,
-    pub skip: Option<f64>,
+    /// How many logs to return. Max 10000, defaults to 1000.
+    pub limit: Option<i32>,
+    /// How many logs to skip, for paging.
+    pub skip: Option<i32>,
+    /// Sort direction on the event time. Defaults to DESC (newest first).
     pub order: Option<models::SortDir>,
-    pub after: Option<f64>,
-    pub before: Option<f64>
+    pub after: Option<i64>,
+    pub before: Option<i64>,
+    /// Only return events performed by this username.
+    pub username: Option<String>,
+    /// Only return events from this IP address.
+    pub ip: Option<String>,
+    /// Only return events of this type: c, r, u, d, or login.
+    pub crud_type: Option<String>,
+    /// Only return events for this resource, e.g. User or Moderator.
+    pub resource_name: Option<String>,
+    /// Only return events whose affected object has this id.
+    pub target_id: Option<String>,
+    /// Case-insensitive substring match on the affected object's label, e.g. a username or email.
+    pub target: Option<String>,
+    /// Also return events from tenants this tenant manages.
+    pub include_managed_tenants: Option<bool>
+}
+
+/// struct for passing parameters to the method [`get_batch_job`]
+#[derive(Clone, Debug)]
+pub struct GetBatchJobParams {
+    pub tenant_id: String,
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_batch_jobs`]
+#[derive(Clone, Debug)]
+pub struct GetBatchJobsParams {
+    pub tenant_id: String,
+    /// Only jobs of this type, for example migrate-pages.
+    pub r#type: Option<String>,
+    /// Only jobs in this status: requested, running, success or failed.
+    pub status: Option<String>,
+    /// How many jobs to skip, for paging.
+    pub skip: Option<i32>
 }
 
 /// struct for passing parameters to the method [`get_cached_notification_count`]
@@ -454,6 +532,12 @@ pub struct GetHashTagsParams {
     pub page: Option<f64>
 }
 
+/// struct for passing parameters to the method [`get_me`]
+#[derive(Clone, Debug)]
+pub struct GetMeParams {
+    pub tenant_id: String
+}
+
 /// struct for passing parameters to the method [`get_moderator`]
 #[derive(Clone, Debug)]
 pub struct GetModeratorParams {
@@ -498,6 +582,24 @@ pub struct GetPageByUrlidParams {
     pub url_id: String
 }
 
+/// struct for passing parameters to the method [`get_page_likes`]
+#[derive(Clone, Debug)]
+pub struct GetPageLikesParams {
+    pub tenant_id: String,
+    pub url_id: String,
+    /// \"public\" omits users with private profiles, \"include-private\" includes them.
+    pub include_user_info: Option<models::PageReactIncludeUserInfo>
+}
+
+/// struct for passing parameters to the method [`get_page_reacts`]
+#[derive(Clone, Debug)]
+pub struct GetPageReactsParams {
+    pub tenant_id: String,
+    pub url_id: String,
+    /// \"public\" omits users with private profiles, \"include-private\" includes them.
+    pub include_user_info: Option<models::PageReactIncludeUserInfo>
+}
+
 /// struct for passing parameters to the method [`get_pages`]
 #[derive(Clone, Debug)]
 pub struct GetPagesParams {
@@ -527,6 +629,30 @@ pub struct GetPendingWebhookEventsParams {
     pub domain: Option<String>,
     pub attempt_count_gt: Option<f64>,
     pub skip: Option<f64>
+}
+
+/// struct for passing parameters to the method [`get_poll`]
+#[derive(Clone, Debug)]
+pub struct GetPollParams {
+    pub tenant_id: String,
+    pub comment_id: String
+}
+
+/// struct for passing parameters to the method [`get_poll_vote`]
+#[derive(Clone, Debug)]
+pub struct GetPollVoteParams {
+    pub tenant_id: String,
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_poll_votes`]
+#[derive(Clone, Debug)]
+pub struct GetPollVotesParams {
+    pub tenant_id: String,
+    pub comment_id: String,
+    pub voter_id: Option<String>,
+    pub option_id: Option<String>,
+    pub skip: Option<i32>
 }
 
 /// struct for passing parameters to the method [`get_question_config`]
@@ -726,6 +852,31 @@ pub struct GetVotesForUserParams {
     pub anon_user_id: Option<String>
 }
 
+/// struct for passing parameters to the method [`get_webhook_sample_payloads`]
+#[derive(Clone, Debug)]
+pub struct GetWebhookSamplePayloadsParams {
+    pub tenant_id: String,
+    pub event: Option<models::WebhookEventName>,
+    pub limit: Option<f64>
+}
+
+/// struct for passing parameters to the method [`get_webhooks`]
+#[derive(Clone, Debug)]
+pub struct GetWebhooksParams {
+    pub tenant_id: String,
+    pub event: Option<models::WebhookEventName>,
+    pub domain: Option<String>,
+    pub source: Option<models::WebhookSource>,
+    pub skip: Option<f64>
+}
+
+/// struct for passing parameters to the method [`migrate_pages`]
+#[derive(Clone, Debug)]
+pub struct MigratePagesParams {
+    pub tenant_id: String,
+    pub migrate_api_pages_data: models::MigrateApiPagesData
+}
+
 /// struct for passing parameters to the method [`patch_domain_config`]
 #[derive(Clone, Debug)]
 pub struct PatchDomainConfigParams {
@@ -750,6 +901,14 @@ pub struct PatchPageParams {
     pub update_api_page_data: models::UpdateApiPageData
 }
 
+/// struct for passing parameters to the method [`patch_poll`]
+#[derive(Clone, Debug)]
+pub struct PatchPollParams {
+    pub tenant_id: String,
+    pub comment_id: String,
+    pub comment_poll_patch: models::CommentPollPatch
+}
+
 /// struct for passing parameters to the method [`patch_sso_user`]
 #[derive(Clone, Debug)]
 pub struct PatchSsoUserParams {
@@ -765,6 +924,15 @@ pub struct PutDomainConfigParams {
     pub tenant_id: String,
     pub domain_to_update: String,
     pub update_domain_config_params: models::UpdateDomainConfigParams
+}
+
+/// struct for passing parameters to the method [`put_poll`]
+#[derive(Clone, Debug)]
+pub struct PutPollParams {
+    pub tenant_id: String,
+    pub comment_id: String,
+    pub comment_poll_put_input: models::CommentPollPutInput,
+    pub replace_votes: Option<bool>
 }
 
 /// struct for passing parameters to the method [`put_sso_user`]
@@ -856,6 +1024,13 @@ pub struct UnFlagCommentParams {
     pub id: String,
     pub user_id: Option<String>,
     pub anon_user_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`undo_page_migrations`]
+#[derive(Clone, Debug)]
+pub struct UndoPageMigrationsParams {
+    pub tenant_id: String,
+    pub undo_id: String
 }
 
 /// struct for passing parameters to the method [`update_comment`]
@@ -1045,6 +1220,14 @@ pub enum CombineCommentsWithQuestionResultsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_agent_tenant`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateAgentTenantError {
+    DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_email_template`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1065,6 +1248,14 @@ pub enum CreateFeedPostError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateModeratorError {
+    DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_poll_vote`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreatePollVoteError {
     DefaultResponse(models::ApiError),
     UnknownValue(serde_json::Value),
 }
@@ -1140,6 +1331,14 @@ pub enum CreateVoteError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_webhook`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateWebhookError {
+    DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`delete_comment`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1206,6 +1405,22 @@ pub enum DeletePageError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DeletePendingWebhookEventError {
+    DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`delete_poll`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeletePollError {
+    DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`delete_poll_vote`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeletePollVoteError {
     DefaultResponse(models::ApiError),
     UnknownValue(serde_json::Value),
 }
@@ -1280,6 +1495,14 @@ pub enum DeleteVoteError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`delete_webhook`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteWebhookError {
+    DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`flag_comment`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1293,6 +1516,20 @@ pub enum FlagCommentError {
 #[serde(untagged)]
 pub enum GetAuditLogsError {
     DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_batch_job`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetBatchJobError {
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_batch_jobs`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetBatchJobsError {
     UnknownValue(serde_json::Value),
 }
 
@@ -1382,6 +1619,14 @@ pub enum GetHashTagsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_me`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetMeError {
+    DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_moderator`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1421,6 +1666,20 @@ pub enum GetPageByUrlidError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_page_likes`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetPageLikesError {
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_page_reacts`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetPageReactsError {
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_pages`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1440,6 +1699,30 @@ pub enum GetPendingWebhookEventCountError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetPendingWebhookEventsError {
+    DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_poll`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetPollError {
+    DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_poll_vote`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetPollVoteError {
+    DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_poll_votes`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetPollVotesError {
     DefaultResponse(models::ApiError),
     UnknownValue(serde_json::Value),
 }
@@ -1640,6 +1923,29 @@ pub enum GetVotesForUserError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_webhook_sample_payloads`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetWebhookSamplePayloadsError {
+    DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_webhooks`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetWebhooksError {
+    DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`migrate_pages`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum MigratePagesError {
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`patch_domain_config`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1662,6 +1968,14 @@ pub enum PatchPageError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`patch_poll`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PatchPollError {
+    DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`patch_sso_user`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1673,6 +1987,14 @@ pub enum PatchSsoUserError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum PutDomainConfigError {
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`put_poll`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PutPollError {
+    DefaultResponse(models::ApiError),
     UnknownValue(serde_json::Value),
 }
 
@@ -1751,6 +2073,13 @@ pub enum UnBlockUserFromCommentError {
 #[serde(untagged)]
 pub enum UnFlagCommentError {
     DefaultResponse(models::ApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`undo_page_migrations`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UndoPageMigrationsError {
     UnknownValue(serde_json::Value),
 }
 
@@ -2397,6 +2726,42 @@ pub async fn combine_comments_with_question_results(configuration: &configuratio
     }
 }
 
+/// Creates a new trial account for an AI agent without a human signup. No API key is needed to call this.  The response contains the tenant id, an API key that works immediately against the REST API and the MCP server, and a claim URL. Give the claim URL to the human you are working for: opening it while logged in to FastComments attaches the account to them. Unclaimed accounts, and their keys, are deleted 72 hours after creation. Until claimed, the account has the standard trial limits.
+pub async fn create_agent_tenant(configuration: &configuration::Configuration, params: CreateAgentTenantParams) -> Result<models::CreateAgentTenantResponse, Error<CreateAgentTenantError>> {
+
+    let uri_str = format!("{}/api/v1/agent-tenants", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&params.create_agent_tenant_body);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreateAgentTenantResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreateAgentTenantResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<CreateAgentTenantError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn create_email_template(configuration: &configuration::Configuration, params: CreateEmailTemplateParams) -> Result<models::CreateEmailTemplateResponse, Error<CreateEmailTemplateError>> {
 
     let uri_str = format!("{}/api/v1/email-templates", configuration.base_path);
@@ -2537,6 +2902,51 @@ pub async fn create_moderator(configuration: &configuration::Configuration, para
     } else {
         let content = resp.text().await?;
         let entity: Option<CreateModeratorError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Record a vote on a poll, or move an existing one to a different option. A voter has at most one vote per poll, so calling this again for the same voter moves their vote rather than adding one.  This obeys the site's poll settings: if voting is set to logged-in users only, a vote with just an anonUserId is rejected, and anonymous votes are rate limited per IP per poll.
+pub async fn create_poll_vote(configuration: &configuration::Configuration, params: CreatePollVoteParams) -> Result<models::CreatePollVoteResponse, Error<CreatePollVoteError>> {
+
+    let uri_str = format!("{}/api/v1/poll-votes", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+    req_builder = req_builder.json(&params.create_poll_vote_body);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreatePollVoteResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreatePollVoteResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<CreatePollVoteError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -2945,6 +3355,51 @@ pub async fn create_vote(configuration: &configuration::Configuration, params: C
     }
 }
 
+/// Subscribes a URL to a comment event (REST hook subscribe). Subscribing the same URL to the same event and domain again returns the existing subscription. Deliveries are HMAC signed, see the webhooks guide; the legacy `token` header is never sent to API subscriptions.
+pub async fn create_webhook(configuration: &configuration::Configuration, params: CreateWebhookParams) -> Result<models::CreateWebhookResponse, Error<CreateWebhookError>> {
+
+    let uri_str = format!("{}/api/v1/webhooks", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+    req_builder = req_builder.json(&params.create_webhook_params);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreateWebhookResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreateWebhookResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<CreateWebhookError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn delete_comment(configuration: &configuration::Configuration, params: DeleteCommentParams) -> Result<models::DeleteCommentResult, Error<DeleteCommentError>> {
 
     let uri_str = format!("{}/api/v1/comments/{id}", configuration.base_path, id=crate::client::apis::urlencode(params.id));
@@ -3338,6 +3793,94 @@ pub async fn delete_pending_webhook_event(configuration: &configuration::Configu
     } else {
         let content = resp.text().await?;
         let entity: Option<DeletePendingWebhookEventError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Remove a poll from its comment, along with every vote cast on it. The comment itself is left alone.
+pub async fn delete_poll(configuration: &configuration::Configuration, params: DeletePollParams) -> Result<models::ApiEmptyResponse, Error<DeletePollError>> {
+
+    let uri_str = format!("{}/api/v1/polls/{commentId}", configuration.base_path, commentId=crate::client::apis::urlencode(params.comment_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ApiEmptyResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ApiEmptyResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<DeletePollError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Retract a vote. The option it was cast on gives its tally back.
+pub async fn delete_poll_vote(configuration: &configuration::Configuration, params: DeletePollVoteParams) -> Result<models::DeletePollVoteResponse, Error<DeletePollVoteError>> {
+
+    let uri_str = format!("{}/api/v1/poll-votes/{id}", configuration.base_path, id=crate::client::apis::urlencode(params.id));
+    let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::DeletePollVoteResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::DeletePollVoteResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<DeletePollVoteError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -3750,6 +4293,50 @@ pub async fn delete_vote(configuration: &configuration::Configuration, params: D
     }
 }
 
+/// Unsubscribes (REST hook unsubscribe). Only subscriptions created through this API can be deleted here; dashboard-managed webhooks are edited in the dashboard.
+pub async fn delete_webhook(configuration: &configuration::Configuration, params: DeleteWebhookParams) -> Result<models::ApiEmptyResponse, Error<DeleteWebhookError>> {
+
+    let uri_str = format!("{}/api/v1/webhooks/{id}", configuration.base_path, id=crate::client::apis::urlencode(params.id));
+    let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ApiEmptyResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ApiEmptyResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<DeleteWebhookError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn flag_comment(configuration: &configuration::Configuration, params: FlagCommentParams) -> Result<models::FlagCommentResponse, Error<FlagCommentError>> {
 
     let uri_str = format!("{}/api/v1/comments/{id}/flag", configuration.base_path, id=crate::client::apis::urlencode(params.id));
@@ -3820,6 +4407,27 @@ pub async fn get_audit_logs(configuration: &configuration::Configuration, params
     if let Some(ref param_value) = params.before {
         req_builder = req_builder.query(&[("before", &param_value.to_string())]);
     }
+    if let Some(ref param_value) = params.username {
+        req_builder = req_builder.query(&[("username", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.ip {
+        req_builder = req_builder.query(&[("ip", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.crud_type {
+        req_builder = req_builder.query(&[("crudType", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.resource_name {
+        req_builder = req_builder.query(&[("resourceName", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.target_id {
+        req_builder = req_builder.query(&[("targetId", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.target {
+        req_builder = req_builder.query(&[("target", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.include_managed_tenants {
+        req_builder = req_builder.query(&[("includeManagedTenants", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
@@ -3853,6 +4461,103 @@ pub async fn get_audit_logs(configuration: &configuration::Configuration, params
     } else {
         let content = resp.text().await?;
         let entity: Option<GetAuditLogsError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Status, progress and, once done, the result of one batch job.
+pub async fn get_batch_job(configuration: &configuration::Configuration, params: GetBatchJobParams) -> Result<models::GetBatchJobApiResponse, Error<GetBatchJobError>> {
+
+    let uri_str = format!("{}/api/v1/batch-jobs/{id}", configuration.base_path, id=crate::client::apis::urlencode(params.id));
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetBatchJobApiResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetBatchJobApiResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetBatchJobError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// The tenant's batch jobs (imports, exports, page migrations...), newest first.
+pub async fn get_batch_jobs(configuration: &configuration::Configuration, params: GetBatchJobsParams) -> Result<models::GetBatchJobsApiResponse, Error<GetBatchJobsError>> {
+
+    let uri_str = format!("{}/api/v1/batch-jobs", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    if let Some(ref param_value) = params.r#type {
+        req_builder = req_builder.query(&[("type", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.status {
+        req_builder = req_builder.query(&[("status", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.skip {
+        req_builder = req_builder.query(&[("skip", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetBatchJobsApiResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetBatchJobsApiResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetBatchJobsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -4400,6 +5105,50 @@ pub async fn get_hash_tags(configuration: &configuration::Configuration, params:
     }
 }
 
+/// Identifies the credential in use: the tenant it belongs to and, for OAuth tokens, the user who authorized it. Integrations use this to test a connection and label it.
+pub async fn get_me(configuration: &configuration::Configuration, params: GetMeParams) -> Result<models::GetMeResponse, Error<GetMeError>> {
+
+    let uri_str = format!("{}/api/v1/me", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetMeResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetMeResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetMeError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn get_moderator(configuration: &configuration::Configuration, params: GetModeratorParams) -> Result<models::GetModeratorResponse, Error<GetModeratorError>> {
 
     let uri_str = format!("{}/api/v1/moderators/{id}", configuration.base_path, id=crate::client::apis::urlencode(params.id));
@@ -4652,6 +5401,102 @@ pub async fn get_page_by_urlid(configuration: &configuration::Configuration, par
     }
 }
 
+/// Like count for a page, optionally with the users who liked it.
+pub async fn get_page_likes(configuration: &configuration::Configuration, params: GetPageLikesParams) -> Result<models::GetPageLikesApiResponse, Error<GetPageLikesError>> {
+
+    let uri_str = format!("{}/api/v1/pages/likes", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    req_builder = req_builder.query(&[("urlId", &params.url_id.to_string())]);
+    if let Some(ref param_value) = params.include_user_info {
+        req_builder = req_builder.query(&[("includeUserInfo", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetPageLikesApiResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetPageLikesApiResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetPageLikesError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Custom react counts for a page, optionally with the users who reacted.
+pub async fn get_page_reacts(configuration: &configuration::Configuration, params: GetPageReactsParams) -> Result<models::GetPageReactsApiResponse, Error<GetPageReactsError>> {
+
+    let uri_str = format!("{}/api/v1/pages/reacts", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    req_builder = req_builder.query(&[("urlId", &params.url_id.to_string())]);
+    if let Some(ref param_value) = params.include_user_info {
+        req_builder = req_builder.query(&[("includeUserInfo", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetPageReactsApiResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetPageReactsApiResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetPageReactsError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn get_pages(configuration: &configuration::Configuration, params: GetPagesParams) -> Result<models::GetPagesApiResponse, Error<GetPagesError>> {
 
     let uri_str = format!("{}/api/v1/pages", configuration.base_path);
@@ -4816,6 +5661,146 @@ pub async fn get_pending_webhook_events(configuration: &configuration::Configura
     } else {
         let content = resp.text().await?;
         let entity: Option<GetPendingWebhookEventsError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn get_poll(configuration: &configuration::Configuration, params: GetPollParams) -> Result<models::GetPollResponse, Error<GetPollError>> {
+
+    let uri_str = format!("{}/api/v1/polls/{commentId}", configuration.base_path, commentId=crate::client::apis::urlencode(params.comment_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetPollResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetPollResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetPollError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn get_poll_vote(configuration: &configuration::Configuration, params: GetPollVoteParams) -> Result<models::GetPollVoteResponse, Error<GetPollVoteError>> {
+
+    let uri_str = format!("{}/api/v1/poll-votes/{id}", configuration.base_path, id=crate::client::apis::urlencode(params.id));
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetPollVoteResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetPollVoteResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetPollVoteError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// The individual votes behind one poll's tallies, oldest first.  A poll belongs to a comment, so votes are always read one poll at a time - commentId is required. That keeps every query on the indexes the collection already has.  Obeys the poll's privacy: an anonymous poll's votes cannot be read (poll-anonymous), here or by id.
+pub async fn get_poll_votes(configuration: &configuration::Configuration, params: GetPollVotesParams) -> Result<models::GetPollVotesResponse, Error<GetPollVotesError>> {
+
+    let uri_str = format!("{}/api/v1/poll-votes", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    req_builder = req_builder.query(&[("commentId", &params.comment_id.to_string())]);
+    if let Some(ref param_value) = params.voter_id {
+        req_builder = req_builder.query(&[("voterId", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.option_id {
+        req_builder = req_builder.query(&[("optionId", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.skip {
+        req_builder = req_builder.query(&[("skip", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetPollVotesResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetPollVotesResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetPollVotesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -5996,6 +6981,157 @@ pub async fn get_votes_for_user(configuration: &configuration::Configuration, pa
     }
 }
 
+/// Recent comments in exactly the shape webhook deliveries use, for building integrations (for example Zapier sample data). Every event delivers the same comment object, so `event` only has to be valid.
+pub async fn get_webhook_sample_payloads(configuration: &configuration::Configuration, params: GetWebhookSamplePayloadsParams) -> Result<models::GetWebhookSamplePayloadsResponse, Error<GetWebhookSamplePayloadsError>> {
+
+    let uri_str = format!("{}/api/v1/webhooks/sample-payloads", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    if let Some(ref param_value) = params.event {
+        req_builder = req_builder.query(&[("event", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetWebhookSamplePayloadsResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetWebhookSamplePayloadsResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetWebhookSamplePayloadsError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Lists the webhooks configured for the tenant, both dashboard-managed rows and API subscriptions.
+pub async fn get_webhooks(configuration: &configuration::Configuration, params: GetWebhooksParams) -> Result<models::GetWebhooksResponse, Error<GetWebhooksError>> {
+
+    let uri_str = format!("{}/api/v1/webhooks", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    if let Some(ref param_value) = params.event {
+        req_builder = req_builder.query(&[("event", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.domain {
+        req_builder = req_builder.query(&[("domain", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.source {
+        req_builder = req_builder.query(&[("source", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.skip {
+        req_builder = req_builder.query(&[("skip", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetWebhooksResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetWebhooksResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetWebhooksError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Queues a batch job that moves comments, pages and related records from one urlId or domain to another. \"urlId\" migrations only match the exact urlId. \"domain\" migrations find/replace the value inside every urlId and url. Poll GET /api/v1/batch-jobs/{batchJobId}: once it is done it carries per-migration results and an undoId.
+pub async fn migrate_pages(configuration: &configuration::Configuration, params: MigratePagesParams) -> Result<models::QueuePageMigrationJobApiResponse, Error<MigratePagesError>> {
+
+    let uri_str = format!("{}/api/v1/pages/migrations", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+    req_builder = req_builder.json(&params.migrate_api_pages_data);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::QueuePageMigrationJobApiResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::QueuePageMigrationJobApiResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<MigratePagesError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn patch_domain_config(configuration: &configuration::Configuration, params: PatchDomainConfigParams) -> Result<models::PatchDomainConfigResponse, Error<PatchDomainConfigError>> {
 
     let uri_str = format!("{}/api/v1/domain-configs/{domainToUpdate}", configuration.base_path, domainToUpdate=crate::client::apis::urlencode(params.domain_to_update));
@@ -6128,6 +7264,51 @@ pub async fn patch_page(configuration: &configuration::Configuration, params: Pa
     }
 }
 
+/// Edit a poll in place, keeping its tallies: change the question, relabel an option, close or reopen it, or change who may see the voters. Options are addressed by id - to add, remove or reorder them, PUT the full list.
+pub async fn patch_poll(configuration: &configuration::Configuration, params: PatchPollParams) -> Result<models::SavePollResponse, Error<PatchPollError>> {
+
+    let uri_str = format!("{}/api/v1/polls/{commentId}", configuration.base_path, commentId=crate::client::apis::urlencode(params.comment_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+    req_builder = req_builder.json(&params.comment_poll_patch);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::SavePollResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::SavePollResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<PatchPollError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn patch_sso_user(configuration: &configuration::Configuration, params: PatchSsoUserParams) -> Result<models::PatchSsoUserApiResponse, Error<PatchSsoUserError>> {
 
     let uri_str = format!("{}/api/v1/sso-users/{id}", configuration.base_path, id=crate::client::apis::urlencode(params.id));
@@ -6215,6 +7396,54 @@ pub async fn put_domain_config(configuration: &configuration::Configuration, par
     } else {
         let content = resp.text().await?;
         let entity: Option<PutDomainConfigError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Attach a poll to a comment, or set the full state of the poll it already has.  Options are matched by id: an option sent with the id of an existing option keeps its votes (and takes the new label and position), an option sent without an id is added, and existing options left out of the list are removed along with the votes cast on them.  Keeping no existing option ids on a poll that has votes deletes all of them, so that needs replaceVotes=true.
+pub async fn put_poll(configuration: &configuration::Configuration, params: PutPollParams) -> Result<models::SavePollResponse, Error<PutPollError>> {
+
+    let uri_str = format!("{}/api/v1/polls/{commentId}", configuration.base_path, commentId=crate::client::apis::urlencode(params.comment_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    if let Some(ref param_value) = params.replace_votes {
+        req_builder = req_builder.query(&[("replaceVotes", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+    req_builder = req_builder.json(&params.comment_poll_put_input);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::SavePollResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::SavePollResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<PutPollError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -6701,6 +7930,50 @@ pub async fn un_flag_comment(configuration: &configuration::Configuration, param
     } else {
         let content = resp.text().await?;
         let entity: Option<UnFlagCommentError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Queues a batch job that reverses every migration from one migrate-pages job, newest first. Available for 90 days. Records changed since the migration are left alone, so a later edit is never overwritten. Poll GET /api/v1/batch-jobs/{batchJobId} for the restored/skipped counts.
+pub async fn undo_page_migrations(configuration: &configuration::Configuration, params: UndoPageMigrationsParams) -> Result<models::QueuePageMigrationJobApiResponse, Error<UndoPageMigrationsError>> {
+
+    let uri_str = format!("{}/api/v1/pages/migrations/{undoId}/undo", configuration.base_path, undoId=crate::client::apis::urlencode(params.undo_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    req_builder = req_builder.query(&[("tenantId", &params.tenant_id.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::QueuePageMigrationJobApiResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::QueuePageMigrationJobApiResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<UndoPageMigrationsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

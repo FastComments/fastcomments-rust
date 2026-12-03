@@ -18,6 +18,7 @@ use serde_repr::{Serialize_repr,Deserialize_repr};
 pub enum ImportedSiteType {
     Variant0 = 0,
     Variant1 = 1,
+    Variant2 = 2,
 
 }
 
@@ -26,6 +27,7 @@ impl std::fmt::Display for ImportedSiteType {
         write!(f, "{}", match self {
             Self::Variant0 => "0",
             Self::Variant1 => "1",
+            Self::Variant2 => "2",
         })
     }
 }

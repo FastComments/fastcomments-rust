@@ -29,8 +29,6 @@ pub struct CreateTenantBody {
     pub billing_info_valid: Option<bool>,
     #[serde(rename = "billingHandledExternally", skip_serializing_if = "Option::is_none")]
     pub billing_handled_externally: Option<bool>,
-    #[serde(rename = "createdBy", skip_serializing_if = "Option::is_none")]
-    pub created_by: Option<String>,
     #[serde(rename = "isSetup", skip_serializing_if = "Option::is_none")]
     pub is_setup: Option<bool>,
     #[serde(rename = "billingInfo", skip_serializing_if = "Option::is_none")]
@@ -73,7 +71,6 @@ impl CreateTenantBody {
             payment_frequency: None,
             billing_info_valid: None,
             billing_handled_externally: None,
-            created_by: None,
             is_setup: None,
             billing_info: None,
             stripe_customer_id: None,

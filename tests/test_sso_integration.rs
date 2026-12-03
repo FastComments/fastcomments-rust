@@ -56,6 +56,8 @@ fn get_params(env: &TestEnv, sso: Option<String>) -> GetCommentsPublicParams {
         custom_config_str: None,
         after_comment_id: None,
         before_comment_id: None,
+        question_id: None,
+        question_value: None,
     }
 }
 
@@ -86,6 +88,7 @@ async fn create_comment(env: &TestEnv, token: String, username: &str) -> Option<
             comment_data,
             session_id: None,
             sso: Some(token),
+            locale: None,
         },
     )
     .await

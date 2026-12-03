@@ -33,6 +33,7 @@ Name | Type | Description | Notes
 **is_spam** | Option<**bool**> |  | [optional]
 **anon_user_id** | Option<**String**> |  | [optional]
 **feedback_ids** | Option<**Vec<String>**> |  | [optional]
+**poll** | Option<[**models::CommentPoll**](CommentPoll.md)> |  | [optional]
 **flag_count** | Option<**i32**> |  | [optional]
 **domain** | Option<**String**> |  | [optional]
 **url** | **String** |  | 
