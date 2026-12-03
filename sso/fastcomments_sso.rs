@@ -96,7 +96,7 @@ impl FastCommentsSSO {
         }
 
         if let Some(simple_sso) = &self.simple_sso_user_data {
-            let json = serde_json::to_string(&simple_sso).ok();
+            let json = serde_json::to_string(&serde_json::json!({ "simpleSSOUser": simple_sso })).ok();
             return json;
         }
 
