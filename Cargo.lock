@@ -256,11 +256,12 @@ dependencies = [
 
 [[package]]
 name = "fastcomments-sdk"
-version = "3.0.1"
+version = "3.0.2"
 dependencies = [
  "base64 0.22.1",
  "chrono",
  "hmac",
+ "percent-encoding",
  "reqwest",
  "serde",
  "serde_json",

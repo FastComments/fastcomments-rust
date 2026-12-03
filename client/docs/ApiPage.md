@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **root_comment_count** | **i64** |  | 
 **comment_count** | **i64** |  | 
 **created_at** | **chrono::DateTime<chrono::FixedOffset>** |  | 
-**title** | **String** |  | 
+**title** | Option<**String**> |  | [optional]
 **url** | Option<**String**> |  | [optional]
 **url_id** | **String** |  | 
 **id** | **String** |  | 

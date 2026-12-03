@@ -5098,78 +5098,84 @@
 						"type": "string"
 					},
 					"websiteUrl": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"email": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"signUpDate": {
 						"type": "integer",
 						"format": "int64"
 					},
 					"createdFromUrlId": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"loginCount": {
 						"type": "integer",
 						"format": "int32"
 					},
 					"avatarSrc": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"optedInNotifications": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"optedInSubscriptionNotifications": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"displayLabel": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"displayName": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"isAccountOwner": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"isAdminAdmin": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"isCommentModeratorAdmin": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"isProfileActivityPrivate": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"isProfileCommentsPrivate": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"isProfileDMDisabled": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"hasBlockedUsers": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"groupIds": {
 						"items": {
 							"type": "string"
 						},
-						"type": "array"
+						"type": "array",
+						"nullable": true
 					}
 				},
 				"required": [
 					"id",
-					"username",
-					"websiteUrl",
-					"email",
-					"signUpDate",
-					"createdFromUrlId",
-					"loginCount",
-					"avatarSrc",
-					"optedInNotifications",
-					"optedInSubscriptionNotifications",
-					"displayLabel",
-					"displayName"
+					"username"
 				],
 				"type": "object",
 				"additionalProperties": false
@@ -5468,7 +5474,8 @@
 						"format": "date-time"
 					},
 					"title": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"url": {
 						"type": "string"
@@ -5484,7 +5491,6 @@
 					"rootCommentCount",
 					"commentCount",
 					"createdAt",
-					"title",
 					"urlId",
 					"id"
 				],
@@ -8110,24 +8116,10 @@
 				},
 				"required": [
 					"id",
-					"tenantId",
 					"yearNumber",
 					"monthNumber",
 					"dayNumber",
-					"commentFetchCount",
-					"commentCreateCount",
-					"conversationCreateCount",
-					"voteCount",
-					"accountCreatedCount",
-					"userMentionSearch",
-					"hashTagSearch",
-					"gifSearchTrending",
-					"gifSearch",
-					"apiCreditsUsed",
-					"createdAt",
-					"billed",
-					"ignored",
-					"apiErrorCount"
+					"createdAt"
 				],
 				"type": "object",
 				"additionalProperties": false
@@ -11170,7 +11162,7 @@
 			},
 			"APIAuditLog": {
 				"properties": {
-					"_id": {
+					"id": {
 						"type": "string"
 					},
 					"userId": {
@@ -11213,7 +11205,8 @@
 						"format": "date-time"
 					},
 					"description": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"serverStartDate": {
 						"type": "string",
@@ -11226,10 +11219,22 @@
 							}
 						],
 						"nullable": true
+					},
+					"targetId": {
+						"type": "string"
+					},
+					"targetLabel": {
+						"type": "string"
+					},
+					"ua": {
+						"type": "string"
+					},
+					"sIdHashed": {
+						"type": "string"
 					}
 				},
 				"required": [
-					"_id",
+					"id",
 					"resourceName",
 					"crudType"
 				],

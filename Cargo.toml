@@ -1,6 +1,6 @@
 [package]
 name = "fastcomments-sdk"
-version = "3.0.1"
+version = "3.0.2"
 authors = ["FastComments <support@fastcomments.com>"]
 description = "Official FastComments Rust SDK (Typed API Client & Utilities)"
 license = "MIT"
@@ -33,6 +33,7 @@ chrono = { version = "^0.4", features = ["serde"] }
 
 # HTTP client
 reqwest = { version = "^0.12", features = ["json", "multipart", "stream"] }
+percent-encoding = "^2.3"
 url = "^2.5"
 uuid = { version = "^1.8", features = ["serde", "v4"] }
 

@@ -15,66 +15,66 @@ use serde::{Deserialize, Serialize};
 pub struct ApiTenantDailyUsage {
     #[serde(rename = "id")]
     pub id: String,
-    #[serde(rename = "tenantId")]
-    pub tenant_id: String,
+    #[serde(rename = "tenantId", skip_serializing_if = "Option::is_none")]
+    pub tenant_id: Option<String>,
     #[serde(rename = "yearNumber")]
     pub year_number: f64,
     #[serde(rename = "monthNumber")]
     pub month_number: f64,
     #[serde(rename = "dayNumber")]
     pub day_number: f64,
-    #[serde(rename = "commentFetchCount")]
-    pub comment_fetch_count: f64,
-    #[serde(rename = "commentCreateCount")]
-    pub comment_create_count: f64,
-    #[serde(rename = "conversationCreateCount")]
-    pub conversation_create_count: f64,
-    #[serde(rename = "voteCount")]
-    pub vote_count: f64,
-    #[serde(rename = "accountCreatedCount")]
-    pub account_created_count: f64,
-    #[serde(rename = "userMentionSearch")]
-    pub user_mention_search: f64,
-    #[serde(rename = "hashTagSearch")]
-    pub hash_tag_search: f64,
-    #[serde(rename = "gifSearchTrending")]
-    pub gif_search_trending: f64,
-    #[serde(rename = "gifSearch")]
-    pub gif_search: f64,
-    #[serde(rename = "apiCreditsUsed")]
-    pub api_credits_used: f64,
+    #[serde(rename = "commentFetchCount", skip_serializing_if = "Option::is_none")]
+    pub comment_fetch_count: Option<f64>,
+    #[serde(rename = "commentCreateCount", skip_serializing_if = "Option::is_none")]
+    pub comment_create_count: Option<f64>,
+    #[serde(rename = "conversationCreateCount", skip_serializing_if = "Option::is_none")]
+    pub conversation_create_count: Option<f64>,
+    #[serde(rename = "voteCount", skip_serializing_if = "Option::is_none")]
+    pub vote_count: Option<f64>,
+    #[serde(rename = "accountCreatedCount", skip_serializing_if = "Option::is_none")]
+    pub account_created_count: Option<f64>,
+    #[serde(rename = "userMentionSearch", skip_serializing_if = "Option::is_none")]
+    pub user_mention_search: Option<f64>,
+    #[serde(rename = "hashTagSearch", skip_serializing_if = "Option::is_none")]
+    pub hash_tag_search: Option<f64>,
+    #[serde(rename = "gifSearchTrending", skip_serializing_if = "Option::is_none")]
+    pub gif_search_trending: Option<f64>,
+    #[serde(rename = "gifSearch", skip_serializing_if = "Option::is_none")]
+    pub gif_search: Option<f64>,
+    #[serde(rename = "apiCreditsUsed", skip_serializing_if = "Option::is_none")]
+    pub api_credits_used: Option<f64>,
     #[serde(rename = "createdAt")]
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
-    #[serde(rename = "billed")]
-    pub billed: bool,
-    #[serde(rename = "ignored")]
-    pub ignored: bool,
-    #[serde(rename = "apiErrorCount")]
-    pub api_error_count: f64,
+    #[serde(rename = "billed", skip_serializing_if = "Option::is_none")]
+    pub billed: Option<bool>,
+    #[serde(rename = "ignored", skip_serializing_if = "Option::is_none")]
+    pub ignored: Option<bool>,
+    #[serde(rename = "apiErrorCount", skip_serializing_if = "Option::is_none")]
+    pub api_error_count: Option<f64>,
 }
 
 impl ApiTenantDailyUsage {
-    pub fn new(id: String, tenant_id: String, year_number: f64, month_number: f64, day_number: f64, comment_fetch_count: f64, comment_create_count: f64, conversation_create_count: f64, vote_count: f64, account_created_count: f64, user_mention_search: f64, hash_tag_search: f64, gif_search_trending: f64, gif_search: f64, api_credits_used: f64, created_at: chrono::DateTime<chrono::FixedOffset>, billed: bool, ignored: bool, api_error_count: f64) -> ApiTenantDailyUsage {
+    pub fn new(id: String, year_number: f64, month_number: f64, day_number: f64, created_at: chrono::DateTime<chrono::FixedOffset>) -> ApiTenantDailyUsage {
         ApiTenantDailyUsage {
             id,
-            tenant_id,
+            tenant_id: None,
             year_number,
             month_number,
             day_number,
-            comment_fetch_count,
-            comment_create_count,
-            conversation_create_count,
-            vote_count,
-            account_created_count,
-            user_mention_search,
-            hash_tag_search,
-            gif_search_trending,
-            gif_search,
-            api_credits_used,
+            comment_fetch_count: None,
+            comment_create_count: None,
+            conversation_create_count: None,
+            vote_count: None,
+            account_created_count: None,
+            user_mention_search: None,
+            hash_tag_search: None,
+            gif_search_trending: None,
+            gif_search: None,
+            api_credits_used: None,
             created_at,
-            billed,
-            ignored,
-            api_error_count,
+            billed: None,
+            ignored: None,
+            api_error_count: None,
         }
     }
 }

@@ -13,8 +13,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApiAuditLog {
-    #[serde(rename = "_id")]
-    pub _id: String,
+    #[serde(rename = "id")]
+    pub id: String,
     #[serde(rename = "userId", skip_serializing_if = "Option::is_none")]
     pub user_id: Option<String>,
     #[serde(rename = "username", skip_serializing_if = "Option::is_none")]
@@ -31,19 +31,27 @@ pub struct ApiAuditLog {
     pub ip: Option<Option<String>>,
     #[serde(rename = "when", skip_serializing_if = "Option::is_none")]
     pub when: Option<chrono::DateTime<chrono::FixedOffset>>,
-    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
-    pub description: Option<String>,
+    #[serde(rename = "description", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub description: Option<Option<String>>,
     #[serde(rename = "serverStartDate", skip_serializing_if = "Option::is_none")]
     pub server_start_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     /// Construct a type with a set of properties K of type T
     #[serde(rename = "objectDetails", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub object_details: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "targetId", skip_serializing_if = "Option::is_none")]
+    pub target_id: Option<String>,
+    #[serde(rename = "targetLabel", skip_serializing_if = "Option::is_none")]
+    pub target_label: Option<String>,
+    #[serde(rename = "ua", skip_serializing_if = "Option::is_none")]
+    pub ua: Option<String>,
+    #[serde(rename = "sIdHashed", skip_serializing_if = "Option::is_none")]
+    pub s_id_hashed: Option<String>,
 }
 
 impl ApiAuditLog {
-    pub fn new(_id: String, resource_name: String, crud_type: CrudType) -> ApiAuditLog {
+    pub fn new(id: String, resource_name: String, crud_type: CrudType) -> ApiAuditLog {
         ApiAuditLog {
-            _id,
+            id,
             user_id: None,
             username: None,
             resource_name,
@@ -55,6 +63,10 @@ impl ApiAuditLog {
             description: None,
             server_start_date: None,
             object_details: None,
+            target_id: None,
+            target_label: None,
+            ua: None,
+            s_id_hashed: None,
         }
     }
 }

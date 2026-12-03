@@ -2143,7 +2143,7 @@ pub async fn aggregate_question_results(configuration: &configuration::Configura
         req_builder = req_builder.query(&[("timeBucket", &param_value.to_string())]);
     }
     if let Some(ref param_value) = params.start_date {
-        req_builder = req_builder.query(&[("startDate", &param_value.to_string())]);
+        req_builder = req_builder.query(&[("startDate", &param_value.to_rfc3339())]);
     }
     if let Some(ref param_value) = params.force_recalculate {
         req_builder = req_builder.query(&[("forceRecalculate", &param_value.to_string())]);
@@ -2346,7 +2346,7 @@ pub async fn combine_comments_with_question_results(configuration: &configuratio
         req_builder = req_builder.query(&[("urlId", &param_value.to_string())]);
     }
     if let Some(ref param_value) = params.start_date {
-        req_builder = req_builder.query(&[("startDate", &param_value.to_string())]);
+        req_builder = req_builder.query(&[("startDate", &param_value.to_rfc3339())]);
     }
     if let Some(ref param_value) = params.force_recalculate {
         req_builder = req_builder.query(&[("forceRecalculate", &param_value.to_string())]);

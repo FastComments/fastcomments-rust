@@ -6,6 +6,9 @@
 # Cargo lock file (uncomment if this is an application)
 # Cargo.lock
 
+# Downloaded by update.sh
+openapi-generator-cli*.jar
+
 # IDE files
 .idea/
 .vscode/

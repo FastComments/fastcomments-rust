@@ -17,59 +17,59 @@ pub struct ApissoUser {
     pub id: String,
     #[serde(rename = "username")]
     pub username: String,
-    #[serde(rename = "websiteUrl")]
-    pub website_url: String,
-    #[serde(rename = "email")]
-    pub email: String,
-    #[serde(rename = "signUpDate")]
-    pub sign_up_date: i64,
-    #[serde(rename = "createdFromUrlId")]
-    pub created_from_url_id: String,
-    #[serde(rename = "loginCount")]
-    pub login_count: i32,
-    #[serde(rename = "avatarSrc")]
-    pub avatar_src: String,
-    #[serde(rename = "optedInNotifications")]
-    pub opted_in_notifications: bool,
-    #[serde(rename = "optedInSubscriptionNotifications")]
-    pub opted_in_subscription_notifications: bool,
-    #[serde(rename = "displayLabel")]
-    pub display_label: String,
-    #[serde(rename = "displayName")]
-    pub display_name: String,
-    #[serde(rename = "isAccountOwner", skip_serializing_if = "Option::is_none")]
-    pub is_account_owner: Option<bool>,
-    #[serde(rename = "isAdminAdmin", skip_serializing_if = "Option::is_none")]
-    pub is_admin_admin: Option<bool>,
-    #[serde(rename = "isCommentModeratorAdmin", skip_serializing_if = "Option::is_none")]
-    pub is_comment_moderator_admin: Option<bool>,
-    #[serde(rename = "isProfileActivityPrivate", skip_serializing_if = "Option::is_none")]
-    pub is_profile_activity_private: Option<bool>,
-    #[serde(rename = "isProfileCommentsPrivate", skip_serializing_if = "Option::is_none")]
-    pub is_profile_comments_private: Option<bool>,
-    #[serde(rename = "isProfileDMDisabled", skip_serializing_if = "Option::is_none")]
-    pub is_profile_dm_disabled: Option<bool>,
-    #[serde(rename = "hasBlockedUsers", skip_serializing_if = "Option::is_none")]
-    pub has_blocked_users: Option<bool>,
-    #[serde(rename = "groupIds", skip_serializing_if = "Option::is_none")]
-    pub group_ids: Option<Vec<String>>,
+    #[serde(rename = "websiteUrl", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub website_url: Option<Option<String>>,
+    #[serde(rename = "email", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub email: Option<Option<String>>,
+    #[serde(rename = "signUpDate", skip_serializing_if = "Option::is_none")]
+    pub sign_up_date: Option<i64>,
+    #[serde(rename = "createdFromUrlId", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub created_from_url_id: Option<Option<String>>,
+    #[serde(rename = "loginCount", skip_serializing_if = "Option::is_none")]
+    pub login_count: Option<i32>,
+    #[serde(rename = "avatarSrc", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub avatar_src: Option<Option<String>>,
+    #[serde(rename = "optedInNotifications", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub opted_in_notifications: Option<Option<bool>>,
+    #[serde(rename = "optedInSubscriptionNotifications", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub opted_in_subscription_notifications: Option<Option<bool>>,
+    #[serde(rename = "displayLabel", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub display_label: Option<Option<String>>,
+    #[serde(rename = "displayName", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<Option<String>>,
+    #[serde(rename = "isAccountOwner", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub is_account_owner: Option<Option<bool>>,
+    #[serde(rename = "isAdminAdmin", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub is_admin_admin: Option<Option<bool>>,
+    #[serde(rename = "isCommentModeratorAdmin", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub is_comment_moderator_admin: Option<Option<bool>>,
+    #[serde(rename = "isProfileActivityPrivate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub is_profile_activity_private: Option<Option<bool>>,
+    #[serde(rename = "isProfileCommentsPrivate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub is_profile_comments_private: Option<Option<bool>>,
+    #[serde(rename = "isProfileDMDisabled", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub is_profile_dm_disabled: Option<Option<bool>>,
+    #[serde(rename = "hasBlockedUsers", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub has_blocked_users: Option<Option<bool>>,
+    #[serde(rename = "groupIds", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub group_ids: Option<Option<Vec<String>>>,
 }
 
 impl ApissoUser {
-    pub fn new(id: String, username: String, website_url: String, email: String, sign_up_date: i64, created_from_url_id: String, login_count: i32, avatar_src: String, opted_in_notifications: bool, opted_in_subscription_notifications: bool, display_label: String, display_name: String) -> ApissoUser {
+    pub fn new(id: String, username: String) -> ApissoUser {
         ApissoUser {
             id,
             username,
-            website_url,
-            email,
-            sign_up_date,
-            created_from_url_id,
-            login_count,
-            avatar_src,
-            opted_in_notifications,
-            opted_in_subscription_notifications,
-            display_label,
-            display_name,
+            website_url: None,
+            email: None,
+            sign_up_date: None,
+            created_from_url_id: None,
+            login_count: None,
+            avatar_src: None,
+            opted_in_notifications: None,
+            opted_in_subscription_notifications: None,
+            display_label: None,
+            display_name: None,
             is_account_owner: None,
             is_admin_admin: None,
             is_comment_moderator_admin: None,
