@@ -15,3 +15,8 @@ pub use sso::fastcomments_sso::FastCommentsSSO;
 pub use sso::secure_sso_payload::SecureSSOPayload;
 pub use sso::secure_sso_user_data::SecureSSOUserData;
 pub use sso::simple_sso_user_data::SimpleSSOUserData;
+
+// Compiles the README examples during cargo test.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeExamples;
